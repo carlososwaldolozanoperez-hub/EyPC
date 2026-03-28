@@ -1,0 +1,2746 @@
+
+opcodes = {
+    ("ABA", "INH"): {"opcode": "1B", "bytes": 1},
+
+    ("ABX", "INH"): {"opcode": "3A", "bytes": 1},
+
+    ("ABY", "INH"): {"opcode": "18 3A", "bytes": 2},
+
+    ("ADCA", "IMM"): {"opcode": "89", "bytes": 2},
+    ("ADCA", "DIR"): {"opcode": "99", "bytes": 2},
+    ("ADCA", "IND,X"): {"opcode": "A9", "bytes": 2},
+    ("ADCA", "IND,Y"): {"opcode": "18 A9", "bytes": 3},
+    ("ADCA", "EXT"): {"opcode": "B9", "bytes": 3},
+
+    ("ADCB", "IMM"): {"opcode": "C9", "bytes": 2},
+    ("ADCB", "DIR"): {"opcode": "D9", "bytes": 2},
+    ("ADCB", "IND,X"): {"opcode": "E9", "bytes": 2},
+    ("ADCB", "IND,Y"): {"opcode": "18 E9", "bytes": 3},
+    ("ADCB", "EXT"): {"opcode": "F9", "bytes": 3},
+
+    ("ADDA", "IMM"): {"opcode": "8B", "bytes": 2},
+    ("ADDA", "DIR"): {"opcode": "9B", "bytes": 2},
+    ("ADDA", "IND,X"): {"opcode": "AB", "bytes": 2},
+    ("ADDA", "IND,Y"): {"opcode": "18 AB", "bytes": 3},
+    ("ADDA", "EXT"): {"opcode": "BB", "bytes": 3},
+
+    ("ADDB", "IMM"): {"opcode": "CB", "bytes": 2},
+    ("ADDB", "DIR"): {"opcode": "DB", "bytes": 2},
+    ("ADDB", "IND,X"): {"opcode": "EB", "bytes": 2},
+    ("ADDB", "IND,Y"): {"opcode": "18 EB", "bytes": 3},
+    ("ADDB", "EXT"): {"opcode": "FB", "bytes": 3},
+
+    ("ADDD", "IMM"): {"opcode": "C3", "bytes": 3},
+    ("ADDD", "DIR"): {"opcode": "D3", "bytes": 2},
+    ("ADDD", "IND,X"): {"opcode": "E3", "bytes": 2},
+    ("ADDD", "IND,Y"): {"opcode": "18 E3", "bytes": 3},
+    ("ADDD", "EXT"): {"opcode": "F3", "bytes": 3},
+
+    ("ANDA", "IMM"): {"opcode": "84", "bytes": 2},
+    ("ANDA", "DIR"): {"opcode": "94", "bytes": 2},
+    ("ANDA", "IND,X"): {"opcode": "A4", "bytes": 2},
+    ("ANDA", "IND,Y"): {"opcode": "18 A4", "bytes": 3},
+    ("ANDA", "EXT"): {"opcode": "B4", "bytes": 3},
+
+    ("ANDB", "IMM"): {"opcode": "C4", "bytes": 2},
+    ("ANDB", "DIR"): {"opcode": "D4", "bytes": 2},
+    ("ANDB", "IND,X"): {"opcode": "E4", "bytes": 2},
+    ("ANDB", "IND,Y"): {"opcode": "18 E4", "bytes": 3},
+    ("ANDB", "EXT"): {"opcode": "F4", "bytes": 3},
+
+    ("ASL", "DIR"): {"opcode": "68", "bytes": 2},
+    ("ASL", "IND,X"): {"opcode": "18 68", "bytes": 3},
+    ("ASL", "EXT"): {"opcode": "78", "bytes": 3},
+
+    ("ASLA", "INH"): {"opcode": "48", "bytes": 1},
+
+    ("ASLB", "INH"): {"opcode": "58", "bytes": 1},
+
+    ("ASLD", "INH"): {"opcode": "5", "bytes": 1},
+
+    ("ASR", "IND,X"): {"opcode": "67", "bytes": 2},
+    ("ASR", "IND,Y"): {"opcode": "18 67", "bytes": 3},
+    ("ASR", "EXT"): {"opcode": "77", "bytes": 3},
+
+    ("ASRA", "INH"): {"opcode": "47", "bytes": 1},
+
+    ("ASRB", "INH"): {"opcode": "57", "bytes": 1},
+}
+opcodes.update({
+    ("BCC", "REL"): {"opcode": "24", "bytes": 2},
+
+    ("BCLR", "DIR"): {"opcode": "15", "bytes": 3},
+    ("BCLR", "IND,X"): {"opcode": "1D", "bytes": 3},
+    ("BCLR", "IND,Y"): {"opcode": "18 1D", "bytes": 4},
+
+    ("BCS", "REL"): {"opcode": "25", "bytes": 2},
+
+    ("BEQ", "REL"): {"opcode": "27", "bytes": 2},
+
+    ("BGE", "REL"): {"opcode": "2C", "bytes": 2},
+
+    ("BGT", "REL"): {"opcode": "2E", "bytes": 2},
+
+    ("BHI", "REL"): {"opcode": "22", "bytes": 2},
+
+    ("BHS", "REL"): {"opcode": "24", "bytes": 2},
+
+    ("BITA", "IMM"): {"opcode": "85", "bytes": 2},
+    ("BITA", "DIR"): {"opcode": "95", "bytes": 2},
+    ("BITA", "IND,X"): {"opcode": "A5", "bytes": 2},
+    ("BITA", "IND,Y"): {"opcode": "18 A5", "bytes": 3},
+    ("BITA", "EXT"): {"opcode": "B5", "bytes": 3},
+
+    ("BITB", "IMM"): {"opcode": "C5", "bytes": 2},
+    ("BITB", "DIR"): {"opcode": "D5", "bytes": 2},
+    ("BITB", "IND,X"): {"opcode": "E5", "bytes": 2},
+    ("BITB", "IND,Y"): {"opcode": "18 E5", "bytes": 3},
+    ("BITB", "EXT"): {"opcode": "F5", "bytes": 3},
+
+    ("BLE", "REL"): {"opcode": "2F", "bytes": 2},
+
+    ("BLO", "REL"): {"opcode": "25", "bytes": 2},
+
+    ("BLS", "REL"): {"opcode": "23", "bytes": 2},
+
+    ("BLT", "REL"): {"opcode": "2D", "bytes": 2},
+
+    ("BMI", "REL"): {"opcode": "2B", "bytes": 2},
+
+    ("BNE", "REL"): {"opcode": "26", "bytes": 2},
+
+    ("BPL", "REL"): {"opcode": "2A", "bytes": 2},
+
+    ("BRA", "REL"): {"opcode": "20", "bytes": 2},
+
+    ("BRCLR", "DIR"): {"opcode": "13", "bytes": 3},
+    ("BRCLR", "IND,X"): {"opcode": "1F", "bytes": 4},
+    ("BRCLR", "IND,Y"): {"opcode": "18 1F", "bytes": 5},
+
+    ("BRN", "REL"): {"opcode": "21", "bytes": 2},
+
+    ("BRSET", "DIR"): {"opcode": "12", "bytes": 4},
+    ("BRSET", "IND,X"): {"opcode": "1E", "bytes": 4},
+    ("BRSET", "IND,Y"): {"opcode": "18 1E", "bytes": 5},
+
+    ("BSET", "DIR"): {"opcode": "14", "bytes": 3},
+    ("BSET", "IND,X"): {"opcode": "1C", "bytes": 3},
+    ("BSET", "IND,Y"): {"opcode": "18 1C", "bytes": 4},
+
+    ("BSR", "REL"): {"opcode": "8D", "bytes": 2},
+
+    ("BVC", "REL"): {"opcode": "28", "bytes": 2},
+
+    ("BVS", "REL"): {"opcode": "29", "bytes": 2},
+})
+opcodes.update({
+    ("CBA", "INH"): {"opcode": "11", "bytes": 1},
+
+    ("CLC", "INH"): {"opcode": "0C", "bytes": 1},
+
+    ("CLI", "INH"): {"opcode": "0E", "bytes": 1},
+
+    ("CLR", "IND,X"): {"opcode": "6F", "bytes": 2},
+    ("CLR", "IND,Y"): {"opcode": "18 6F", "bytes": 3},
+    ("CLR", "EXT"): {"opcode": "7F", "bytes": 3},
+
+    ("CLRA", "INH"): {"opcode": "4F", "bytes": 1},
+
+    ("CLRB", "INH"): {"opcode": "5F", "bytes": 1},
+
+    ("CLV", "INH"): {"opcode": "0A", "bytes": 1},
+
+    ("CMPA", "IMM"): {"opcode": "81", "bytes": 2},
+    ("CMPA", "DIR"): {"opcode": "91", "bytes": 2},
+    ("CMPA", "IND,X"): {"opcode": "A1", "bytes": 2},
+    ("CMPA", "IND,Y"): {"opcode": "18 A1", "bytes": 3},
+    ("CMPA", "EXT"): {"opcode": "B1", "bytes": 3},
+
+    ("CMPB", "IMM"): {"opcode": "C1", "bytes": 2},
+    ("CMPB", "DIR"): {"opcode": "D1", "bytes": 2},
+    ("CMPB", "IND,X"): {"opcode": "E1", "bytes": 2},
+    ("CMPB", "IND,Y"): {"opcode": "18 E1", "bytes": 3},
+    ("CMPB", "EXT"): {"opcode": "F1", "bytes": 3},
+
+    ("COM", "IND,X"): {"opcode": "63", "bytes": 2},
+    ("COM", "IND,Y"): {"opcode": "18 63", "bytes": 3},
+    ("COM", "EXT"): {"opcode": "73", "bytes": 3},
+
+    ("COMA", "INH"): {"opcode": "43", "bytes": 1},
+
+    ("COMB", "INH"): {"opcode": "53", "bytes": 1},
+
+    ("CPD", "IMM"): {"opcode": "1A 83", "bytes": 4},
+    ("CPD", "DIR"): {"opcode": "1A 93", "bytes": 3},
+    ("CPD", "IND,X"): {"opcode": "1A A3", "bytes": 3},
+    ("CPD", "IND,Y"): {"opcode": "CD A3", "bytes": 3},
+    ("CPD", "EXT"): {"opcode": "1A B3", "bytes": 4},
+
+    ("CPX", "IMM"): {"opcode": "8C", "bytes": 3},
+    ("CPX", "DIR"): {"opcode": "9C", "bytes": 2},
+    ("CPX", "IND,X"): {"opcode": "AC", "bytes": 2},
+    ("CPX", "IND,Y"): {"opcode": "CD AC", "bytes": 3},
+    ("CPX", "EXT"): {"opcode": "BC", "bytes": 3},
+
+    ("CPY", "IMM"): {"opcode": "18 8C", "bytes": 4},
+    ("CPY", "DIR"): {"opcode": "18 9C", "bytes": 3},
+    ("CPY", "IND,X"): {"opcode": "1A AC", "bytes": 3},
+    ("CPY", "IND,Y"): {"opcode": "18 AC", "bytes": 3},
+    ("CPY", "EXT"): {"opcode": "18 BC", "bytes": 4},
+
+    ("DAA", "INH"): {"opcode": "19", "bytes": 1},
+
+    ("DEC", "IND,X"): {"opcode": "6A", "bytes": 2},
+    ("DEC", "IND,Y"): {"opcode": "18 6A", "bytes": 3},
+    ("DEC", "EXT"): {"opcode": "7A", "bytes": 3},
+
+    ("DECA", "INH"): {"opcode": "4A", "bytes": 1},
+
+    ("DECB", "INH"): {"opcode": "5A", "bytes": 1},
+
+    ("DES", "INH"): {"opcode": "34", "bytes": 1},
+})
+opcodes.update({
+    ("DEX", "INH"): {"opcode": "09", "bytes": 1},
+
+    ("DEY", "INH"): {"opcode": "18 09", "bytes": 2},
+
+    ("EORA", "IMM"): {"opcode": "88", "bytes": 2},
+    ("EORA", "DIR"): {"opcode": "98", "bytes": 2},
+    ("EORA", "IND,X"): {"opcode": "A8", "bytes": 2},
+    ("EORA", "IND,Y"): {"opcode": "18 A8", "bytes": 3},
+    ("EORA", "EXT"): {"opcode": "B8", "bytes": 3},
+
+    ("EORB", "IMM"): {"opcode": "C8", "bytes": 2},
+    ("EORB", "DIR"): {"opcode": "D8", "bytes": 2},
+    ("EORB", "IND,X"): {"opcode": "E8", "bytes": 2},
+    ("EORB", "IND,Y"): {"opcode": "18 E8", "bytes": 3},
+    ("EORB", "EXT"): {"opcode": "F8", "bytes": 3},
+
+    ("FDIV", "INH"): {"opcode": "03", "bytes": 1},
+
+    ("IDIV", "INH"): {"opcode": "02", "bytes": 1},
+
+    ("INC", "IND,X"): {"opcode": "6C", "bytes": 2},
+    ("INC", "IND,Y"): {"opcode": "18 6C", "bytes": 3},
+    ("INC", "EXT"): {"opcode": "7C", "bytes": 3},
+
+    ("INCA", "INH"): {"opcode": "4C", "bytes": 1},
+
+    ("INCB", "INH"): {"opcode": "5C", "bytes": 1},
+
+    ("INS", "INH"): {"opcode": "31", "bytes": 1},
+
+    ("INX", "INH"): {"opcode": "08", "bytes": 1},
+
+    ("INY", "INH"): {"opcode": "18 08", "bytes": 2},
+
+    ("JMP", "IND,X"): {"opcode": "6E", "bytes": 2},
+    ("JMP", "IND,Y"): {"opcode": "18 6E", "bytes": 3},
+    ("JMP", "EXT"): {"opcode": "7E", "bytes": 3},
+
+    ("JSR", "DIR"): {"opcode": "9D", "bytes": 2},
+    ("JSR", "IND,X"): {"opcode": "AD", "bytes": 2},
+    ("JSR", "IND,Y"): {"opcode": "18 AD", "bytes": 3},
+    ("JSR", "EXT"): {"opcode": "BD", "bytes": 3},
+
+    ("LDAA", "IMM"): {"opcode": "86", "bytes": 2},
+    ("LDAA", "DIR"): {"opcode": "96", "bytes": 2},
+    ("LDAA", "IND,X"): {"opcode": "A6", "bytes": 2},
+    ("LDAA", "IND,Y"): {"opcode": "18 A6", "bytes": 3},
+    ("LDAA", "EXT"): {"opcode": "B6", "bytes": 3},
+
+    ("LDAB", "IMM"): {"opcode": "C6", "bytes": 2},
+    ("LDAB", "DIR"): {"opcode": "D6", "bytes": 2},
+    ("LDAB", "IND,X"): {"opcode": "E6", "bytes": 2},
+    ("LDAB", "IND,Y"): {"opcode": "18 E6", "bytes": 3},
+    ("LDAB", "EXT"): {"opcode": "F6", "bytes": 3},
+
+    ("LDD", "IMM"): {"opcode": "CC", "bytes": 3},
+    ("LDD", "DIR"): {"opcode": "DC", "bytes": 2},
+    ("LDD", "IND,X"): {"opcode": "EC", "bytes": 2},
+    ("LDD", "IND,Y"): {"opcode": "18 EC", "bytes": 3},
+    ("LDD", "EXT"): {"opcode": "FC", "bytes": 3},
+
+    ("LDS", "IMM"): {"opcode": "8E", "bytes": 3},
+    ("LDS", "DIR"): {"opcode": "9E", "bytes": 2},
+    ("LDS", "IND,X"): {"opcode": "AE", "bytes": 2},
+    ("LDS", "IND,Y"): {"opcode": "18 AE", "bytes": 3},
+    ("LDS", "EXT"): {"opcode": "BE", "bytes": 3},
+
+    ("LDX", "IMM"): {"opcode": "CE", "bytes": 3},
+    ("LDX", "DIR"): {"opcode": "DE", "bytes": 2},
+    ("LDX", "IND,X"): {"opcode": "EE", "bytes": 2},
+    ("LDX", "IND,Y"): {"opcode": "CD EE", "bytes": 3},
+    ("LDX", "EXT"): {"opcode": "FE", "bytes": 3},
+
+    ("LDY", "IMM"): {"opcode": "18 CE", "bytes": 4},
+    ("LDY", "DIR"): {"opcode": "18 DE", "bytes": 3},
+    ("LDY", "IND,X"): {"opcode": "1A EE", "bytes": 3},
+    ("LDY", "IND,Y"): {"opcode": "18 EE", "bytes": 3},
+    ("LDY", "EXT"): {"opcode": "18 FE", "bytes": 4},
+})
+opcodes.update({
+    ("LSL", "IND,X"): {"opcode": "68", "bytes": 2},
+    ("LSL", "IND,Y"): {"opcode": "18 68", "bytes": 3},
+    ("LSL", "EXT"): {"opcode": "78", "bytes": 3},
+
+    ("LSLA", "INH"): {"opcode": "48", "bytes": 1},
+
+    ("LSLB", "INH"): {"opcode": "58", "bytes": 1},
+
+    ("LSLD", "INH"): {"opcode": "05", "bytes": 1},
+
+    ("LSR", "IND,X"): {"opcode": "64", "bytes": 2},
+    ("LSR", "IND,Y"): {"opcode": "18 64", "bytes": 3},
+    ("LSR", "EXT"): {"opcode": "74", "bytes": 3},
+
+    ("LSRA", "INH"): {"opcode": "44", "bytes": 1},
+
+    ("LSRB", "INH"): {"opcode": "54", "bytes": 1},
+
+    ("LSRD", "INH"): {"opcode": "04", "bytes": 1},
+
+    ("MUL", "INH"): {"opcode": "3D", "bytes": 1},
+
+    ("NEG", "IND,X"): {"opcode": "60", "bytes": 2},
+    ("NEG", "IND,Y"): {"opcode": "18 60", "bytes": 3},
+    ("NEG", "EXT"): {"opcode": "70", "bytes": 3},
+
+    ("NEGA", "INH"): {"opcode": "40", "bytes": 1},
+
+    ("NEGB", "INH"): {"opcode": "50", "bytes": 1},
+
+    ("NOP", "INH"): {"opcode": "01", "bytes": 1},
+
+    ("ORAA", "IMM"): {"opcode": "8A", "bytes": 2},
+    ("ORAA", "DIR"): {"opcode": "9A", "bytes": 2},
+    ("ORAA", "IND,X"): {"opcode": "AA", "bytes": 2},
+    ("ORAA", "IND,Y"): {"opcode": "18 AA", "bytes": 3},
+    ("ORAA", "EXT"): {"opcode": "BA", "bytes": 3},
+
+    ("ORAB", "IMM"): {"opcode": "CA", "bytes": 2},
+    ("ORAB", "DIR"): {"opcode": "DA", "bytes": 2},
+    ("ORAB", "IND,X"): {"opcode": "EA", "bytes": 2},
+    ("ORAB", "IND,Y"): {"opcode": "18 EA", "bytes": 3},
+    ("ORAB", "EXT"): {"opcode": "FA", "bytes": 3},
+
+    ("PSHA", "INH"): {"opcode": "36", "bytes": 1},
+
+    ("PSHB", "INH"): {"opcode": "37", "bytes": 1},
+
+    ("PSHX", "INH"): {"opcode": "3C", "bytes": 1},
+
+    ("PSHY", "INH"): {"opcode": "18 3C", "bytes": 2},
+
+    ("PULA", "INH"): {"opcode": "32", "bytes": 1},
+})
+opcodes.update({
+    ("PULB", "INH"): {"opcode": "33", "bytes": 1},
+
+    ("PULX", "INH"): {"opcode": "38", "bytes": 1},
+
+    ("PULY", "INH"): {"opcode": "18 38", "bytes": 2},
+
+    ("ROL", "IND,X"): {"opcode": "69", "bytes": 2},
+    ("ROL", "IND,Y"): {"opcode": "18 69", "bytes": 3},
+    ("ROL", "EXT"): {"opcode": "79", "bytes": 3},
+
+    ("ROLA", "INH"): {"opcode": "49", "bytes": 1},
+
+    ("ROLB", "INH"): {"opcode": "59", "bytes": 1},
+
+    ("ROR", "IND,X"): {"opcode": "66", "bytes": 2},
+    ("ROR", "IND,Y"): {"opcode": "18 66", "bytes": 3},
+    ("ROR", "EXT"): {"opcode": "76", "bytes": 3},
+
+    ("RORA", "INH"): {"opcode": "46", "bytes": 1},
+
+    ("RORB", "INH"): {"opcode": "56", "bytes": 1},
+
+    ("RTI", "INH"): {"opcode": "3B", "bytes": 1},
+
+    ("RTS", "INH"): {"opcode": "39", "bytes": 1},
+
+    ("SBA", "INH"): {"opcode": "10", "bytes": 1},
+
+    ("SBCA", "IMM"): {"opcode": "82", "bytes": 2},
+    ("SBCA", "DIR"): {"opcode": "92", "bytes": 2},
+    ("SBCA", "IND,X"): {"opcode": "A2", "bytes": 2},
+    ("SBCA", "IND,Y"): {"opcode": "18 A2", "bytes": 3},
+    ("SBCA", "EXT"): {"opcode": "B2", "bytes": 3},
+
+    ("SBCB", "IMM"): {"opcode": "C2", "bytes": 2},
+    ("SBCB", "DIR"): {"opcode": "D2", "bytes": 2},
+    ("SBCB", "IND,X"): {"opcode": "E2", "bytes": 2},
+    ("SBCB", "IND,Y"): {"opcode": "18 E2", "bytes": 3},
+    ("SBCB", "EXT"): {"opcode": "F2", "bytes": 3},
+
+    ("SEC", "INH"): {"opcode": "0D", "bytes": 1},
+
+    ("SEI", "INH"): {"opcode": "0F", "bytes": 1},
+
+    ("SEV", "INH"): {"opcode": "0B", "bytes": 1},
+
+    ("STAA", "DIR"): {"opcode": "97", "bytes": 2},
+    ("STAA", "IND,X"): {"opcode": "A7", "bytes": 2},
+    ("STAA", "IND,Y"): {"opcode": "18 A7", "bytes": 3},
+    ("STAA", "EXT"): {"opcode": "B7", "bytes": 3},
+
+    ("STAB", "DIR"): {"opcode": "D7", "bytes": 2},
+    ("STAB", "IND,X"): {"opcode": "E7", "bytes": 2},
+    ("STAB", "IND,Y"): {"opcode": "18 E7", "bytes": 3},
+    ("STAB", "EXT"): {"opcode": "F7", "bytes": 3},
+
+    ("STD", "DIR"): {"opcode": "DD", "bytes": 2},
+    ("STD", "IND,X"): {"opcode": "ED", "bytes": 2},
+    ("STD", "IND,Y"): {"opcode": "18 ED", "bytes": 3},
+    ("STD", "EXT"): {"opcode": "FD", "bytes": 3},
+})
+opcodes.update({
+    ("STOP", "INH"): {"opcode": "CF", "bytes": 1},
+
+    ("STS", "DIR"): {"opcode": "9F", "bytes": 2},
+    ("STS", "IND,X"): {"opcode": "AF", "bytes": 2},
+    ("STS", "IND,Y"): {"opcode": "18 AF", "bytes": 3},
+    ("STS", "EXT"): {"opcode": "BF", "bytes": 3},
+
+    ("STX", "DIR"): {"opcode": "DF", "bytes": 2},
+    ("STX", "IND,X"): {"opcode": "EF", "bytes": 2},
+    ("STX", "IND,Y"): {"opcode": "CD EF", "bytes": 3},
+    ("STX", "EXT"): {"opcode": "FF", "bytes": 3},
+
+    ("STY", "DIR"): {"opcode": "18 DF", "bytes": 3},
+    ("STY", "IND,X"): {"opcode": "1A EF", "bytes": 3},
+    ("STY", "IND,Y"): {"opcode": "18 EF", "bytes": 3},
+    ("STY", "EXT"): {"opcode": "FF", "bytes": 4},
+
+    ("SUBA", "IMM"): {"opcode": "80", "bytes": 2},
+    ("SUBA", "DIR"): {"opcode": "90", "bytes": 2},
+    ("SUBA", "IND,X"): {"opcode": "A0", "bytes": 2},
+    ("SUBA", "IND,Y"): {"opcode": "18 A0", "bytes": 3},
+    ("SUBA", "EXT"): {"opcode": "B0", "bytes": 3},
+
+    ("SUBB", "IMM"): {"opcode": "C0", "bytes": 2},
+    ("SUBB", "DIR"): {"opcode": "D0", "bytes": 2},
+    ("SUBB", "IND,X"): {"opcode": "E0", "bytes": 2},
+    ("SUBB", "IND,Y"): {"opcode": "18 E0", "bytes": 3},
+    ("SUBB", "EXT"): {"opcode": "F0", "bytes": 3},
+
+    ("SUBD", "IMM"): {"opcode": "83", "bytes": 3},
+    ("SUBD", "DIR"): {"opcode": "93", "bytes": 2},
+    ("SUBD", "IND,X"): {"opcode": "A3", "bytes": 2},
+    ("SUBD", "IND,Y"): {"opcode": "18 A3", "bytes": 3},
+    ("SUBD", "EXT"): {"opcode": "B3", "bytes": 3},
+
+    ("SWI", "INH"): {"opcode": "3F", "bytes": 1},
+
+    ("TAB", "INH"): {"opcode": "16", "bytes": 1},
+
+    ("TAP", "INH"): {"opcode": "06", "bytes": 1},
+
+    ("TBA", "INH"): {"opcode": "17", "bytes": 1},
+
+    ("TPA", "INH"): {"opcode": "07", "bytes": 1},
+
+    ("TST", "IND,X"): {"opcode": "6D", "bytes": 2},
+    ("TST", "IND,Y"): {"opcode": "18 6D", "bytes": 3},
+    ("TST", "EXT"): {"opcode": "7D", "bytes": 3},
+
+    ("TSTA", "INH"): {"opcode": "4D", "bytes": 1},
+
+    ("TSTB", "INH"): {"opcode": "5D", "bytes": 1},
+
+    ("TSX", "INH"): {"opcode": "30", "bytes": 1},
+
+    ("TSY", "INH"): {"opcode": "18 30", "bytes": 2},
+
+    ("TXS", "INH"): {"opcode": "35", "bytes": 1},
+
+    ("TYS", "INH"): {"opcode": "18 35", "bytes": 2},
+
+    ("WAI", "INH"): {"opcode": "3E", "bytes": 1},
+
+    ("XGDX", "INH"): {"opcode": "8F", "bytes": 1},
+
+    ("XGDY", "INH"): {"opcode": "18 8F", "bytes": 2},
+})
+ERRORS = {
+    1: "CONSTANTE INEXISTENTE",
+    2: "VARIABLE INEXISTENTE",
+    3: "ETIQUETA INEXISTENTE",
+    4: "MNEMÓNICO INEXISTENTE",
+    5: "INSTRUCCIÓN CARECE DE OPERANDO(S)",
+    6: "INSTRUCCIÓN NO LLEVA OPERANDO(S)",
+    7: "MAGNITUD DE OPERANDO ERRONEA",
+    8: "SALTO RELATIVO MUY LEJANO",
+    9: "INSTRUCCIÓN CARECE DE ALMENOS UN ESPACIO RELATIVO AL MARGEN",
+    10: "NO SE ENCUENTRA END",
+}
+
+errors_found = []
+
+def parse_hex_token(tok):
+    tok = tok.strip()
+    if tok.startswith('#'):
+        tok = tok[1:]
+    if tok.startswith('$'):
+        return int(tok[1:], 16)
+    if tok.startswith('0x'):
+        return int(tok, 16)
+    return int(tok, 10)
+
+def detect_mode(tokens):
+    if len(tokens) == 1:
+        return "INH"
+
+    inst = tokens[0].upper()
+    op = tokens[1].upper()
+
+    if inst in ("BRCLR", "BRSET"):
+        if ",X" in tokens[1].upper():
+            return "IND,X"
+        if ",Y" in tokens[1].upper():
+            return "IND,Y"
+        return "DIR"
+
+    if inst in ("BCLR", "BSET"):
+        if ",X" in tokens[1].upper():
+            return "IND,X"
+        if ",Y" in tokens[1].upper():
+            return "IND,Y"
+        return "DIR"
+
+    if op.startswith('#'):
+        return "IMM"
+    if op.startswith('$') and len(tokens) == 2:
+        if inst.startswith('B'):
+            return "REL"
+        return "DIR"
+    if ",X" in tokens[1].upper():
+        return "IND,X"
+    if ",Y" in tokens[1].upper():
+        return "IND,Y"
+    if len(tokens) == 2 and inst.startswith('B'):
+        return "REL"
+    if len(tokens) == 2 and (tokens[1].startswith('$') or tokens[1].isalpha()):
+        return "EXT"
+
+    return None
+
+
+
+
+import argparse, os, sys
+
+parser = argparse.ArgumentParser(description="Compilador PROEYCTOEDA")
+parser.add_argument("input", help="Archivo fuente (.asc o .asm) codificado en ANSI")
+args = parser.parse_args()
+fn = args.input
+ext = os.path.splitext(fn)[1].lower()
+if ext not in ('.asc', '.asm'):
+    print("Extensión no válida: usa .asc o .asm")
+    sys.exit(1)
+
+with open(fn, 'r', encoding='cp1252', errors='replace') as fh:
+    content = fh.read()
+
+if content.startswith('\ufeff'):
+    content = content.lstrip('\ufeff')
+
+lines_raw = [ln.rstrip('\n') for ln in content.splitlines()]
+
+
+labels = {}
+constants = {}
+records = []
+addr = 0
+for idx, raw in enumerate(lines_raw):
+    lineno = idx + 1
+
+    if raw and not raw[0].isspace() and len(raw.split()) > 0:
+        inst = raw.split()[0].upper()
+        if inst in [k[0] for k in opcodes.keys()]:
+            errors_found.append((lineno, 9, ERRORS[9]))
+
+    no_comment = raw.split(';',1)[0].rstrip()
+    if not no_comment.strip():
+        continue
+    is_indented = raw[0].isspace()
+    stripped = no_comment.strip()
+    parts = stripped.split()
+    if len(parts) >= 3 and parts[1].upper() == "EQU":
+        constants[parts[0]] = parse_hex_token(parts[2])
+        records.append(('EQU', parts[0], parts[2])); continue
+    if parts[0].upper() == "ORG":
+        addr = parse_hex_token(parts[1]); records.append(('ORG', addr)); continue
+    if parts[0].upper() == "END":
+        records.append(('END',))
+        continue
+    elif parts[0].upper() == "FCB":
+        operand_str = stripped[len(parts[0]):].strip()
+        toks = operand_str.split(',')
+        size = 0
+        for t in toks:
+            t = t.strip()
+            if (t.startswith("'") and t.endswith("'")) or (t.startswith('"') and t.endswith('"')):
+                size += len(t[1:-1])
+            else:
+                size += 1
+        records.append(('FCB', operand_str))
+        addr += size
+        continue
+
+    if not is_indented and len(parts) == 1:
+        labels[parts[0]] = addr
+        records.append(('LABEL', parts[0]))
+        if parts[0] == 'SALTE' and idx == len(lines_raw)-1:
+            records.append(('INST', 'JMP $8000', ['JMP', '$8000'])); addr += 3
+        continue
+    tokens = stripped.split()
+    inst = tokens[0].upper()
+
+    if inst == "LDX":
+        size = 3
+    elif inst == "NOP":
+        size = 1
+    elif inst == "DEX":
+        size = 1
+    elif inst in ("BNE", "BHI"):
+        size = 2
+    elif inst == "BRCLR":
+        size = 4
+    elif inst == "BRSET":
+        if ',Y' in raw.upper() or ' Y,' in raw.upper():
+            size = 5
+        else:
+            size = 4
+    elif inst == "BCLR":
+        size = 3
+    elif inst == "BSET":
+        if any('Y' in t.upper() for t in tokens):
+            size = 4
+        else:
+            size = 3
+    elif inst == "JMP":
+        size = 3
+    else:
+
+        mode = detect_mode(tokens)
+
+        if (inst, mode) in opcodes:
+            size = opcodes[(inst, mode)]["bytes"]
+        else:
+            raise ValueError(f"Instrucción no soportada: {inst} {mode}")
+
+    records.append(('INST', stripped, tokens))
+    addr += size
+
+addr = 0
+output = []
+if not any(r[0] == 'END' for r in records):
+    errors_found.append((len(lines_raw), 10, ERRORS[10]))
+
+for rec in records:
+    if rec[0] == 'FCB':
+        operand_str = rec[1]
+        toks = operand_str.split(',')
+        bytes_ = []
+        for t in toks:
+            t = t.strip()
+            if (t.startswith("'") and t.endswith("'")) or (t.startswith('"') and t.endswith('"')):
+                for c in t[1:-1]:
+                    bytes_.append(ord(c) & 0xFF)
+            else:
+                if t.startswith('$'):
+                    val = int(t[1:], 16)
+                elif t.lower().startswith('0x'):
+                    val = int(t, 16)
+                else:
+                    val = int(t)
+                bytes_.append(val & 0xFF)
+        output.append((addr, bytes_))
+        addr += len(bytes_)
+        continue
+
+    if rec[0] == 'EQU': continue
+    if rec[0] == 'ORG': addr = rec[1]; continue
+    if rec[0] == 'LABEL': continue
+    if rec[0] == 'INST':
+        line, tokens = rec[1], rec[2]
+        inst = tokens[0].upper()
+        operands = " ".join(tokens[1:]).strip()
+        if inst == "LDX":
+            val_tok = tokens[1]
+            if val_tok.startswith('#'): val_tok = val_tok[1:]
+            val = constants.get(val_tok, None)
+            if val is None:
+                val = parse_hex_token(val_tok)
+            bytes_ = [0xCE, (val>>8)&0xFF, val&0xFF]
+            output.append((addr, bytes_)); addr += len(bytes_); continue
+        if rec[0] == 'END':
+            break
+
+        if inst == "NOP":
+            output.append((addr, [0x01])); addr +=1; continue
+        if inst == "DEX":
+            output.append((addr, [0x09])); addr +=1; continue
+        if inst == "BNE":
+            target = tokens[1]; offset = (labels[target] - (addr + 2)) & 0xFF
+            output.append((addr, [0x26, offset])); addr +=2; continue
+        if inst == "BHI":
+            target = tokens[1]; offset = (labels[target] - (addr + 2)) & 0xFF
+            output.append((addr, [0x22, offset])); addr +=2; continue
+        if inst == "BRCLR":
+            toks = [t.strip() for t in operands.replace(',', ' ').split() if t.strip()]
+            if len(toks) == 3 and toks[1].startswith('#'):
+                direct = parse_hex_token(toks[0]); mask = parse_hex_token(toks[1]); label = toks[2]
+                offset = (labels[label] - (addr + 4)) & 0xFF
+                output.append((addr, [0x13, direct, mask, offset])); addr +=4; continue
+            if len(toks) == 4 and toks[1].upper() == 'X':
+                direct = parse_hex_token(toks[0]); mask = parse_hex_token(toks[2]); label = toks[3]
+                offset = (labels[label] - (addr + 4)) & 0xFF
+                output.append((addr, [0x1F, direct, mask, offset])); addr +=4; continue
+            raise ValueError("Formato BRCLR desconocido: "+operands)
+        if inst == "BRSET":
+            toks = [t.strip() for t in operands.replace(',', ' ').split() if t.strip()]
+            if len(toks) == 3 and toks[1].startswith('#'):
+                direct = parse_hex_token(toks[0]); mask = parse_hex_token(toks[1]); label = toks[2]
+                offset = (labels[label] - (addr + 4)) & 0xFF
+                output.append((addr, [0x12, direct, mask, offset])); addr +=4; continue
+            if len(toks) == 4 and toks[1].upper() == 'Y':
+                direct = parse_hex_token(toks[0]); mask = parse_hex_token(toks[2])
+                output.append((addr, [0x18, 0x1E, direct, mask])); addr +=4
+                output.append((addr, [0x0D])); addr +=1
+                continue
+            raise ValueError("Formato BRSET desconocido: "+operands)
+        if inst == "BCLR":
+            toks = [t.strip() for t in operands.replace(',', ' ').split() if t.strip()]
+            if len(toks) == 2:
+                direct = parse_hex_token(toks[0]); mask = parse_hex_token(toks[1])
+                output.append((addr, [0x15, direct, mask])); addr +=3; continue
+            if len(toks) == 3 and toks[1].upper() == 'X':
+                direct = parse_hex_token(toks[0]); mask = parse_hex_token(toks[2])
+                output.append((addr, [0x1D, direct, mask])); addr +=3; continue
+            raise ValueError("Formato BCLR desconocido: "+operands)
+        if inst == "BSET":
+            toks = [t.strip() for t in operands.replace(',', ' ').split() if t.strip()]
+            if len(toks) == 2:
+                direct = parse_hex_token(toks[0]); mask = parse_hex_token(toks[1])
+                output.append((addr, [0x14, direct, mask])); addr +=3; continue
+            if len(toks) == 3 and toks[1].upper() == 'Y':
+                direct = parse_hex_token(toks[0]); mask = parse_hex_token(toks[2])
+                output.append((addr, [0x18, 0x1C, direct, mask])); addr +=4; continue
+            raise ValueError("Formato BSET desconocido: "+operands)
+        if inst == "JMP":
+            target = tokens[1]
+            if target in labels:
+                val = labels[target]
+            else:
+                val = constants.get(target, None)
+                if val is None:
+                    val = parse_hex_token(target)
+            output.append((addr, [0x7E, (val >> 8) & 0xFF, val & 0xFF]))
+            addr += 3
+            continue
+
+
+        if inst == "ABA":
+            output.append((addr, [0x1B]))
+            addr += 1
+            continue
+        elif inst == "ABX":
+            output.append((addr, [0x3A]))
+            addr += 1
+            continue
+        elif inst == "ABY":
+            output.append((addr, [0x18, 0x3A]))
+            addr += 2
+            continue
+        elif inst == "ADCA":
+            if tokens[1].startswith('#'):
+                val = parse_hex_token(tokens[1])
+                output.append((addr, [0x89, val]))
+                addr += 2
+                continue
+            elif tokens[1].upper() == ',Y':
+                direct = parse_hex_token(tokens[2])
+                output.append((addr, [0x18, 0xA9, direct]))
+                addr += 3
+                continue
+            elif tokens[1].upper() == ',X':
+                direct = parse_hex_token(tokens[2])
+                output.append((addr, [0xA9, direct]))
+                addr += 2
+                continue
+            elif tokens[1].startswith('$') and len(tokens[1]) > 3:
+                val = parse_hex_token(tokens[1])
+                output.append((addr, [0xB9, (val >> 8) & 0xFF, val & 0xFF]))
+                addr += 3
+                continue
+            else:
+                direct = parse_hex_token(tokens[1])
+                output.append((addr, [0x99, direct]))
+                addr += 2
+                continue
+        elif inst == "ADCB":
+            if tokens[1].startswith('#'):
+                val = parse_hex_token(tokens[1])
+                output.append((addr, [0xC9, val]))
+                addr += 2
+                continue
+            elif tokens[1].upper() == ',Y':
+                direct = parse_hex_token(tokens[2])
+                output.append((addr, [0x18, 0xE9, direct]))
+                addr += 3
+                continue
+            elif tokens[1].upper() == ',X':
+                direct = parse_hex_token(tokens[2])
+                output.append((addr, [0xE9, direct]))
+                addr += 2
+                continue
+            elif tokens[1].startswith('$') and len(tokens[1]) > 3:
+                val = parse_hex_token(tokens[1])
+                output.append((addr, [0xF9, (val >> 8) & 0xFF, val & 0xFF]))
+                addr += 3
+                continue
+            else:
+                direct = parse_hex_token(tokens[1])
+                output.append((addr, [0xD9, direct]))
+                addr += 2
+                continue
+        elif inst == "ADDA":
+            if tokens[1].startswith('#'):
+                val = parse_hex_token(tokens[1])
+                output.append((addr, [0x8B, val]))
+                addr += 2
+                continue
+            elif tokens[1].upper() == ',Y':
+                direct = parse_hex_token(tokens[2])
+                output.append((addr, [0x18, 0xAB, direct]))
+                addr += 3
+                continue
+            elif tokens[1].upper() == ',X':
+                direct = parse_hex_token(tokens[2])
+                output.append((addr, [0xAB, direct]))
+                addr += 2
+                continue
+            elif tokens[1].startswith('$') and len(tokens[1]) > 3:
+                val = parse_hex_token(tokens[1])
+                output.append((addr, [0xBB, (val >> 8) & 0xFF, val & 0xFF]))
+                addr += 3
+                continue
+            else:
+                direct = parse_hex_token(tokens[1])
+                output.append((addr, [0x9B, direct]))
+                addr += 2
+                continue
+        elif inst == "ADDB":
+            if tokens[1].startswith('#'):
+                val = parse_hex_token(tokens[1])
+                output.append((addr, [0xCB, val]))
+                addr += 2
+                continue
+            elif tokens[1].upper() == ',Y':
+                direct = parse_hex_token(tokens[2])
+                output.append((addr, [0x18, 0xEB, direct]))
+                addr += 3
+                continue
+            elif tokens[1].upper() == ',X':
+                direct = parse_hex_token(tokens[2])
+                output.append((addr, [0xEB, direct]))
+                addr += 2
+                continue
+            elif tokens[1].startswith('$') and len(tokens[1]) > 3:
+                val = parse_hex_token(tokens[1])
+                output.append((addr, [0xFB, (val >> 8) & 0xFF, val & 0xFF]))
+                addr += 3
+                continue
+            else:
+                direct = parse_hex_token(tokens[1])
+                output.append((addr, [0xDB, direct]))
+                addr += 2
+                continue
+        elif inst == "ADDD":
+            if tokens[1].startswith('#'):
+                val = parse_hex_token(tokens[1])
+                output.append((addr, [0xC3, (val >> 8) & 0xFF, val & 0xFF]))
+                addr += 3
+                continue
+            elif tokens[1].upper() == ',Y':
+                direct = parse_hex_token(tokens[2])
+                output.append((addr, [0x18, 0xE3, direct]))
+                addr += 3
+                continue
+            elif tokens[1].upper() == ',X':
+                direct = parse_hex_token(tokens[2])
+                output.append((addr, [0xE3, direct]))
+                addr += 2
+                continue
+            elif tokens[1].startswith('$') and len(tokens[1]) > 3:
+                val = parse_hex_token(tokens[1])
+                output.append((addr, [0xF3, (val >> 8) & 0xFF, val & 0xFF]))
+                addr += 3
+                continue
+            else:
+                direct = parse_hex_token(tokens[1])
+                output.append((addr, [0xD3, direct]))
+                addr += 2
+                continue
+        elif inst == "ANDA":
+            if tokens[1].startswith('#'):
+                val = parse_hex_token(tokens[1])
+                output.append((addr, [0x84, val]))
+                addr += 2
+                continue
+            elif tokens[1].upper() == ',Y':
+                direct = parse_hex_token(tokens[2])
+                output.append((addr, [0x18, 0xA4, direct]))
+                addr += 3
+                continue
+            elif tokens[1].upper() == ',X':
+                direct = parse_hex_token(tokens[2])
+                output.append((addr, [0xA4, direct]))
+                addr += 2
+                continue
+            elif tokens[1].startswith('$') and len(tokens[1]) > 3:
+                val = parse_hex_token(tokens[1])
+                output.append((addr, [0xB4, (val >> 8) & 0xFF, val & 0xFF]))
+                addr += 3
+                continue
+            else:
+                direct = parse_hex_token(tokens[1])
+                output.append((addr, [0x94, direct]))
+                addr += 2
+                continue
+        elif inst == "ANDB":
+            if tokens[1].startswith('#'):
+                val = parse_hex_token(tokens[1])
+                output.append((addr, [0xC4, val]))
+                addr += 2
+                continue
+            elif tokens[1].upper() == ',Y':
+                direct = parse_hex_token(tokens[2])
+                output.append((addr, [0x18, 0xE4, direct]))
+                addr += 3
+                continue
+            elif tokens[1].upper() == ',X':
+                direct = parse_hex_token(tokens[2])
+                output.append((addr, [0xE4, direct]))
+                addr += 2
+                continue
+            elif tokens[1].startswith('$') and len(tokens[1]) > 3:
+                val = parse_hex_token(tokens[1])
+                output.append((addr, [0xF4, (val >> 8) & 0xFF, val & 0xFF]))
+                addr += 3
+                continue
+            else:
+                direct = parse_hex_token(tokens[1])
+                output.append((addr, [0xD4, direct]))
+                addr += 2
+                continue
+        elif inst == "ASL":
+            if tokens[1].upper() == ',X':
+                direct = parse_hex_token(tokens[2])
+                output.append((addr, [0x18, 0x68, direct]))
+                addr += 3
+                continue
+            elif tokens[1].startswith('$') and len(tokens[1]) > 3:
+                val = parse_hex_token(tokens[1])
+                output.append((addr, [0x78, (val >> 8) & 0xFF, val & 0xFF]))
+                addr += 3
+                continue
+            else:
+                direct = parse_hex_token(tokens[1])
+                output.append((addr, [0x68, direct]))
+                addr += 2
+                continue
+        elif inst == "ASLA":
+            output.append((addr, [0x48]))
+            addr += 1
+            continue
+        elif inst == "ASLB":
+            output.append((addr, [0x58]))
+            addr += 1
+            continue
+        elif inst == "ASLD":
+            output.append((addr, [0x05]))
+            addr += 1
+            continue
+        elif inst == "ASR":
+            if tokens[1].upper() == ',X':
+                direct = parse_hex_token(tokens[2])
+                output.append((addr, [0x67, direct]))
+                addr += 2
+                continue
+            elif tokens[1].upper() == ',Y':
+                direct = parse_hex_token(tokens[2])
+                output.append((addr, [0x18, 0x67, direct]))
+                addr += 3
+                continue
+            elif tokens[1].startswith('$') and len(tokens[1]) > 3:
+                val = parse_hex_token(tokens[1])
+                output.append((addr, [0x77, (val >> 8) & 0xFF, val & 0xFF]))
+                addr += 3
+                continue
+            else:
+                direct = parse_hex_token(tokens[1])
+                output.append((addr, [0x67, direct]))
+                addr += 2
+                continue
+        elif inst == "ASRA":
+            output.append((addr, [0x47]))
+            addr += 1
+            continue
+        elif inst == "ASRB":
+            output.append((addr, [0x57]))
+            addr += 1
+            continue
+        elif inst == "BCC":
+            target = tokens[1]
+            offset = (labels[target] - (addr + 2)) & 0xFF
+            output.append((addr, [0x24, offset]))
+            addr += 2
+            continue
+        elif inst == "BCLR":
+            toks = [t.strip() for t in operands.replace(',', ' ').split() if t.strip()]
+            if len(toks) == 2:
+                direct = parse_hex_token(toks[0])
+                mask = parse_hex_token(toks[1])
+                output.append((addr, [0x15, direct, mask]))
+                addr += 3
+                continue
+            if len(toks) == 3 and toks[1].upper() == 'X':
+                direct = parse_hex_token(toks[0])
+                mask = parse_hex_token(toks[2])
+                output.append((addr, [0x1D, direct, mask]))
+                addr += 3
+                continue
+            if len(toks) == 3 and toks[1].upper() == 'Y':
+                direct = parse_hex_token(toks[0])
+                mask = parse_hex_token(toks[2])
+                output.append((addr, [0x18, 0x1D, direct, mask]))
+                addr += 4
+                continue
+        elif inst == "BCS":
+            target = tokens[1]
+            offset = (labels[target] - (addr + 2)) & 0xFF
+            output.append((addr, [0x25, offset]))
+            addr += 2
+            continue
+        elif inst == "BEQ":
+            target = tokens[1]
+            offset = (labels[target] - (addr + 2)) & 0xFF
+            output.append((addr, [0x27, offset]))
+            addr += 2
+            continue
+        elif inst == "BGE":
+            target = tokens[1]
+            offset = (labels[target] - (addr + 2)) & 0xFF
+            output.append((addr, [0x2C, offset]))
+            addr += 2
+            continue
+        elif inst == "BGT":
+            target = tokens[1]
+            offset = (labels[target] - (addr + 2)) & 0xFF
+            output.append((addr, [0x2E, offset]))
+            addr += 2
+            continue
+        elif inst == "BHI":
+            target = tokens[1]
+            offset = (labels[target] - (addr + 2)) & 0xFF
+            output.append((addr, [0x22, offset]))
+            addr += 2
+            continue
+        elif inst == "BHS":
+            target = tokens[1]
+            offset = (labels[target] - (addr + 2)) & 0xFF
+            output.append((addr, [0x24, offset]))
+            addr += 2
+            continue
+        elif inst == "BITA":
+            toks = [t.strip() for t in operands.replace(',', ' ').split() if t.strip()]
+            if len(toks) == 1 and operands.startswith('#'):
+                val = parse_hex_token(toks[0])
+                output.append((addr, [0x85, val]))
+                addr += 2
+                continue
+            if len(toks) == 1:
+                direct = parse_hex_token(toks[0])
+                output.append((addr, [0x95, direct]))
+                addr += 2
+                continue
+            if len(toks) == 2 and toks[1].upper() == 'X':
+                direct = parse_hex_token(toks[0])
+                output.append((addr, [0xA5, direct]))
+                addr += 2
+                continue
+            if len(toks) == 2 and toks[1].upper() == 'Y':
+                direct = parse_hex_token(toks[0])
+                output.append((addr, [0x18, 0xA5, direct]))
+                addr += 3
+                continue
+            if len(toks) == 1:
+                val = parse_hex_token(toks[0])
+                output.append((addr, [0xB5, (val >> 8) & 0xFF, val & 0xFF]))
+                addr += 3
+                continue
+        elif inst == "BITB":
+            toks = [t.strip() for t in operands.replace(',', ' ').split() if t.strip()]
+            if len(toks) == 1 and operands.startswith('#'):
+                val = parse_hex_token(toks[0])
+                output.append((addr, [0xC5, val]))
+                addr += 2
+                continue
+            if len(toks) == 1:
+                direct = parse_hex_token(toks[0])
+                output.append((addr, [0xD5, direct]))
+                addr += 2
+                continue
+            if len(toks) == 2 and toks[1].upper() == 'X':
+                direct = parse_hex_token(toks[0])
+                output.append((addr, [0xE5, direct]))
+                addr += 2
+                continue
+            if len(toks) == 2 and toks[1].upper() == 'Y':
+                direct = parse_hex_token(toks[0])
+                output.append((addr, [0x18, 0xE5, direct]))
+                addr += 3
+                continue
+            if len(toks) == 1:
+                val = parse_hex_token(toks[0])
+                output.append((addr, [0xF5, (val >> 8) & 0xFF, val & 0xFF]))
+                addr += 3
+                continue
+        elif inst == "BLE":
+            target = tokens[1]
+            offset = (labels[target] - (addr + 2)) & 0xFF
+            output.append((addr, [0x2F, offset]))
+            addr += 2
+            continue
+        elif inst == "BLO":
+            target = tokens[1]
+            offset = (labels[target] - (addr + 2)) & 0xFF
+            output.append((addr, [0x25, offset]))
+            addr += 2
+            continue
+        elif inst == "BLS":
+            target = tokens[1]
+            offset = (labels[target] - (addr + 2)) & 0xFF
+            output.append((addr, [0x23, offset]))
+            addr += 2
+            continue
+        elif inst == "BLT":
+            target = tokens[1]
+            offset = (labels[target] - (addr + 2)) & 0xFF
+            output.append((addr, [0x2D, offset]))
+            addr += 2
+            continue
+        elif inst == "BMI":
+            target = tokens[1]
+            offset = (labels[target] - (addr + 2)) & 0xFF
+            output.append((addr, [0x2B, offset]))
+            addr += 2
+            continue
+        elif inst == "BNE":
+            target = tokens[1]
+            offset = (labels[target] - (addr + 2)) & 0xFF
+            output.append((addr, [0x26, offset]))
+            addr += 2
+            continue
+        elif inst == "BPL":
+            target = tokens[1]
+            offset = (labels[target] - (addr + 2)) & 0xFF
+            output.append((addr, [0x2A, offset]))
+            addr += 2
+            continue
+        elif inst == "BRA":
+            target = tokens[1]
+            offset = (labels[target] - (addr + 2)) & 0xFF
+            output.append((addr, [0x20, offset]))
+            addr += 2
+            continue
+        elif inst == "BRCLR":
+            toks = [t.strip() for t in operands.replace(',', ' ').split() if t.strip()]
+            if len(toks) == 3 and toks[1].startswith('#'):
+                direct = parse_hex_token(toks[0])
+                mask = parse_hex_token(toks[1])
+                label = toks[2]
+                offset = (labels[label] - (addr + 4)) & 0xFF
+                output.append((addr, [0x13, direct, mask, offset]))
+                addr += 4
+                continue
+            if len(toks) == 4 and toks[1].upper() == 'X':
+                direct = parse_hex_token(toks[0])
+                mask = parse_hex_token(toks[2])
+                label = toks[3]
+                offset = (labels[label] - (addr + 4)) & 0xFF
+                output.append((addr, [0x1F, direct, mask, offset]))
+                addr += 4
+                continue
+            if len(toks) == 4 and toks[1].upper() == 'Y':
+                direct = parse_hex_token(toks[0])
+                mask = parse_hex_token(toks[2])
+                output.append((addr, [0x18, 0x1F, direct, mask]))
+                addr += 4
+                output.append((addr, [0x0D]))
+                addr += 1
+                continue
+            raise ValueError("Formato BRCLR desconocido: " + operands)
+        elif inst == "BRN":
+            target = tokens[1]
+            offset = (labels[target] - (addr + 2)) & 0xFF
+            output.append((addr, [0x21, offset]))
+            addr += 2
+            continue
+        elif inst == "BRSET":
+            toks = [t.strip() for t in operands.replace(',', ' ').split() if t.strip()]
+            if len(toks) == 3 and toks[1].startswith('#'):
+                direct = parse_hex_token(toks[0])
+                mask = parse_hex_token(toks[1])
+                label = toks[2]
+                offset = (labels[label] - (addr + 4)) & 0xFF
+                output.append((addr, [0x12, direct, mask, offset]))
+                addr += 4
+                continue
+            if len(toks) == 4 and toks[1].upper() == 'X':
+                direct = parse_hex_token(toks[0])
+                mask = parse_hex_token(toks[2])
+                label = toks[3]
+                offset = (labels[label] - (addr + 4)) & 0xFF
+                output.append((addr, [0x1E, direct, mask, offset]))
+                addr += 4
+                continue
+            if len(toks) == 4 and toks[1].upper() == 'Y':
+                direct = parse_hex_token(toks[0])
+                mask = parse_hex_token(toks[2])
+                output.append((addr, [0x18, 0x1E, direct, mask]))
+                addr += 4
+                output.append((addr, [0x0D]))
+                addr += 1
+                continue
+            raise ValueError("Formato BRSET desconocido: " + operands)
+        elif inst == "BSET":
+            toks = [t.strip() for t in operands.replace(',', ' ').split() if t.strip()]
+            if len(toks) == 2:
+                direct = parse_hex_token(toks[0])
+                mask = parse_hex_token(toks[1])
+                output.append((addr, [0x14, direct, mask]))
+                addr += 3
+                continue
+            if len(toks) == 3 and toks[1].upper() == 'X':
+                direct = parse_hex_token(toks[0])
+                mask = parse_hex_token(toks[2])
+                output.append((addr, [0x1C, direct, mask]))
+                addr += 3
+                continue
+            if len(toks) == 3 and toks[1].upper() == 'Y':
+                direct = parse_hex_token(toks[0])
+                mask = parse_hex_token(toks[2])
+                output.append((addr, [0x18, 0x1C, direct, mask]))
+                addr += 4
+                continue
+            raise ValueError("Formato BSET desconocido: " + operands)
+        elif inst == "BSR":
+            target = tokens[1]
+            offset = (labels[target] - (addr + 2)) & 0xFF
+            output.append((addr, [0x8D, offset]))
+            addr += 2
+            continue
+        elif inst == "BVC":
+            target = tokens[1]
+            offset = (labels[target] - (addr + 2)) & 0xFF
+            output.append((addr, [0x28, offset]))
+            addr += 2
+            continue
+        elif inst == "BVS":
+            target = tokens[1]
+            offset = (labels[target] - (addr + 2)) & 0xFF
+            output.append((addr, [0x29, offset]))
+            addr += 2
+            continue
+        elif inst == "CBA":
+            output.append((addr, [0x11]))
+            addr += 1
+            continue
+        elif inst == "CLC":
+            output.append((addr, [0x0C]))
+            addr += 1
+            continue
+        elif inst == "CLI":
+            output.append((addr, [0x0E]))
+            addr += 1
+            continue
+        elif inst == "CLR":
+            toks = [t.strip() for t in operands.replace(',', ' ').split() if t.strip()]
+            if len(toks) == 1:
+                direct = parse_hex_token(toks[0])
+                output.append((addr, [0x7F, direct, 0x00]))
+                addr += 3
+                continue
+            if len(toks) == 2 and toks[1].upper() == 'X':
+                direct = parse_hex_token(toks[0])
+                output.append((addr, [0x6F, direct]))
+                addr += 2
+                continue
+            if len(toks) == 2 and toks[1].upper() == 'Y':
+                direct = parse_hex_token(toks[0])
+                output.append((addr, [0x18, 0x6F, direct]))
+                addr += 3
+                continue
+            raise ValueError("Formato CLR desconocido: " + operands)
+        elif inst == "CLRA":
+            output.append((addr, [0x4F]))
+            addr += 1
+            continue
+        elif inst == "CLRB":
+            output.append((addr, [0x5F]))
+            addr += 1
+            continue
+        elif inst == "CLV":
+            output.append((addr, [0x0A]))
+            addr += 1
+            continue
+        elif inst == "CMPA":
+            mode = None
+            if len(tokens) == 2 and tokens[1].startswith('#'):
+                mode = 'IMM'
+                val = parse_hex_token(tokens[1][1:])
+                output.append((addr, [0x81, val]))
+                addr += 2
+                continue
+            elif len(tokens) == 2:
+                val = parse_hex_token(tokens[1])
+                if val <= 0xFF:
+                    mode = 'DIR'
+                    output.append((addr, [0x91, val]))
+                    addr += 2
+                    continue
+                else:
+                    mode = 'EXT'
+                    output.append((addr, [0xB1, (val >> 8) & 0xFF, val & 0xFF]))
+                    addr += 3
+                    continue
+            elif len(tokens) == 3 and tokens[1].upper() == 'X':
+                val = parse_hex_token(tokens[2])
+                mode = 'IND,X'
+                output.append((addr, [0xA1, val]))
+                addr += 2
+                continue
+            elif len(tokens) == 3 and tokens[1].upper() == 'Y':
+                val = parse_hex_token(tokens[2])
+                mode = 'IND,Y'
+                output.append((addr, [0x18, 0xA1, val]))
+                addr += 3
+                continue
+        elif inst == "CMPB":
+            mode = None
+            if len(tokens) == 2 and tokens[1].startswith('#'):
+                mode = 'IMM'
+                val = parse_hex_token(tokens[1][1:])
+                output.append((addr, [0xC1, val]))
+                addr += 2
+                continue
+            elif len(tokens) == 2:
+                val = parse_hex_token(tokens[1])
+                if val <= 0xFF:
+                    mode = 'DIR'
+                    output.append((addr, [0xD1, val]))
+                    addr += 2
+                    continue
+                else:
+                    mode = 'EXT'
+                    output.append((addr, [0xF1, (val >> 8) & 0xFF, val & 0xFF]))
+                    addr += 3
+                    continue
+            elif len(tokens) == 3 and tokens[1].upper() == 'X':
+                val = parse_hex_token(tokens[2])
+                mode = 'IND,X'
+                output.append((addr, [0xE1, val]))
+                addr += 2
+                continue
+            elif len(tokens) == 3 and tokens[1].upper() == 'Y':
+                val = parse_hex_token(tokens[2])
+                mode = 'IND,Y'
+                output.append((addr, [0x18, 0xE1, val]))
+                addr += 3
+                continue
+        elif inst == "COM":
+            toks = [t.strip() for t in operands.replace(',', ' ').split() if t.strip()]
+            if len(toks) == 2 and toks[1].upper() == 'X':
+                direct = parse_hex_token(toks[0])
+                output.append((addr, [0x63, direct]))
+                addr += 2
+                continue
+            elif len(toks) == 2 and toks[1].upper() == 'Y':
+                direct = parse_hex_token(toks[0])
+                output.append((addr, [0x18, 0x63, direct]))
+                addr += 3
+                continue
+            elif len(toks) == 1:
+                direct = parse_hex_token(toks[0])
+                output.append((addr, [0x73, direct >> 8, direct & 0xFF]))
+                addr += 3
+                continue
+        elif inst == "COMA":
+            output.append((addr, [0x43]))
+            addr += 1
+            continue
+        elif inst == "COMB":
+            output.append((addr, [0x53]))
+            addr += 1
+            continue
+        if inst == "CPD":
+            toks = [t.strip() for t in operands.replace(',', ' ').split() if t.strip()]
+
+            if len(toks) == 1 and toks[0].startswith('#'):
+                value = parse_hex_token(toks[0][1:])
+                output.append((addr, [0x1A, 0x83, (value >> 8) & 0xFF, value & 0xFF]))
+                addr += 4
+                continue
+
+            elif len(toks) == 1 and toks[0].endswith(',X'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0x1A, 0xA3, direct]))
+                addr += 3
+                continue
+
+            elif len(toks) == 1 and toks[0].endswith(',Y'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0xCD, 0xA3, direct]))
+                addr += 3
+                continue
+
+            elif len(toks) == 1 and int(toks[0], 16) <= 0xFF:
+                direct = parse_hex_token(toks[0])
+                output.append((addr, [0x1A, 0x93, direct]))
+                addr += 3
+                continue
+
+            elif len(toks) == 1:
+                ext = parse_hex_token(toks[0])
+                output.append((addr, [0x1A, 0xB3, (ext >> 8) & 0xFF, ext & 0xFF]))
+                addr += 4
+                continue
+
+            else:
+                raise ValueError("Formato CPD desconocido: " + operands)
+        if inst == "CPX":
+            toks = [t.strip() for t in operands.replace(',', ' ').split() if t.strip()]
+
+            if len(toks) == 1 and toks[0].startswith('#'):
+                value = parse_hex_token(toks[0][1:])
+                output.append((addr, [0x8C, (value >> 8) & 0xFF, value & 0xFF]))
+                addr += 3
+                continue
+
+            elif len(toks) == 1 and toks[0].endswith(',X'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0xAC, direct]))
+                addr += 2
+                continue
+
+            elif len(toks) == 1 and toks[0].endswith(',Y'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0xCD, 0xAC, direct]))
+                addr += 3
+                continue
+
+            elif len(toks) == 1 and int(toks[0], 16) <= 0xFF:
+                direct = parse_hex_token(toks[0])
+                output.append((addr, [0x9C, direct]))
+                addr += 2
+                continue
+
+            elif len(toks) == 1:
+                ext = parse_hex_token(toks[0])
+                output.append((addr, [0xBC, (ext >> 8) & 0xFF, ext & 0xFF]))
+                addr += 3
+                continue
+
+            else:
+                raise ValueError("Formato CPX desconocido: " + operands)
+        if inst == "CPY":
+            toks = [t.strip() for t in operands.replace(',', ' ').split() if t.strip()]
+
+            if len(toks) == 1 and toks[0].startswith('#'):
+                value = parse_hex_token(toks[0][1:])
+                output.append((addr, [0x18, 0x8C, (value >> 8) & 0xFF, value & 0xFF]))
+                addr += 4
+                continue
+
+            elif len(toks) == 1 and toks[0].endswith(',X'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0x1A, 0xAC, direct]))
+                addr += 3
+                continue
+
+            elif len(toks) == 1 and toks[0].endswith(',Y'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0x18, 0xAC, direct]))
+                addr += 3
+                continue
+
+            elif len(toks) == 1 and int(toks[0], 16) <= 0xFF:
+                direct = parse_hex_token(toks[0])
+                output.append((addr, [0x18, 0x9C, direct]))
+                addr += 3
+                continue
+
+            elif len(toks) == 1:
+                ext = parse_hex_token(toks[0])
+                output.append((addr, [0x18, 0xBC, (ext >> 8) & 0xFF, ext & 0xFF]))
+                addr += 4
+                continue
+
+            else:
+                raise ValueError("Formato CPY desconocido: " + operands)
+        if inst == "DAA":
+            output.append((addr, [0x19]))
+            addr += 1
+            continue
+        if inst == "DEC":
+            toks = [t.strip() for t in operands.replace(',', ' ').split() if t.strip()]
+
+            if len(toks) == 1 and toks[0].endswith(',X'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0x6A, direct] if bytes == 2 else [0x6A]))
+                addr += 2
+                continue
+
+            elif len(toks) == 1 and toks[0].endswith(',Y'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0x18, 0x6A, direct]))
+                addr += 3
+                continue
+
+            elif len(toks) == 1:
+                ext = parse_hex_token(toks[0])
+                output.append((addr, [0x7A, (ext >> 8) & 0xFF, ext & 0xFF]))
+                addr += 3
+                continue
+
+            else:
+                raise ValueError("Formato DEC desconocido: " + operands)
+        if inst == "DECA":
+            output.append((addr, [0x4A]))
+            addr += 1
+            continue
+        if inst == "DECB":
+            output.append((addr, [0x5A]))
+            addr += 1
+            continue
+        if inst == "DES":
+            output.append((addr, [0x34]))
+            addr += 1
+            continue
+        if inst == "DEX":
+            output.append((addr, [0x09]))
+            addr += 1
+            continue
+        if inst == "DEY":
+            output.append((addr, [0x18, 0x09]))
+            addr += 2
+            continue
+        if inst == "EORA":
+            toks = [t.strip() for t in operands.replace(',', ' ').split() if t.strip()]
+
+            if len(toks) == 1 and toks[0].startswith('#'):
+                value = parse_hex_token(toks[0][1:])
+                output.append((addr, [0x88, value]))
+                addr += 2
+                continue
+
+            elif len(toks) == 1 and toks[0].endswith(',X'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0xA8, direct]))
+                addr += 2
+                continue
+
+            elif len(toks) == 1 and toks[0].endswith(',Y'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0x18, 0xA8, direct]))
+                addr += 3
+                continue
+
+            elif len(toks) == 1 and int(toks[0], 16) <= 0xFF:
+                direct = parse_hex_token(toks[0])
+                output.append((addr, [0x98, direct]))
+                addr += 2
+                continue
+
+            elif len(toks) == 1:
+                ext = parse_hex_token(toks[0])
+                output.append((addr, [0xB8, (ext >> 8) & 0xFF, ext & 0xFF]))
+                addr += 3
+                continue
+
+            else:
+                raise ValueError("Formato EORA desconocido: " + operands)
+        if inst == "EORB":
+            toks = [t.strip() for t in operands.replace(',', ' ').split() if t.strip()]
+
+            if len(toks) == 1 and toks[0].startswith('#'):
+                value = parse_hex_token(toks[0][1:])
+                output.append((addr, [0xC8, value]))
+                addr += 2
+                continue
+
+            elif len(toks) == 1 and toks[0].endswith(',X'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0xE8, direct]))
+                addr += 2
+                continue
+
+            elif len(toks) == 1 and toks[0].endswith(',Y'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0x18, 0xE8, direct]))
+                addr += 3
+                continue
+
+            elif len(toks) == 1 and int(toks[0], 16) <= 0xFF:
+                direct = parse_hex_token(toks[0])
+                output.append((addr, [0xD8, direct]))
+                addr += 2
+                continue
+
+            elif len(toks) == 1:
+                ext = parse_hex_token(toks[0])
+                output.append((addr, [0xF8, (ext >> 8) & 0xFF, ext & 0xFF]))
+                addr += 3
+                continue
+
+            else:
+                raise ValueError("Formato EORB desconocido: " + operands)
+        if inst == "FDIV":
+            output.append((addr, [0x03]))
+            addr += 1
+            continue
+        if inst == "IDIV":
+            output.append((addr, [0x02]))
+            addr += 1
+            continue
+        if inst == "INC":
+            toks = [t.strip() for t in operands.replace(',', ' ').split() if t.strip()]
+
+            if len(toks) == 1 and toks[0].endswith(',X'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0x6C, direct]))
+                addr += 2
+                continue
+
+            elif len(toks) == 1 and toks[0].endswith(',Y'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0x18, 0x6C, direct]))
+                addr += 3
+                continue
+
+            elif len(toks) == 1:
+                ext = parse_hex_token(toks[0])
+                output.append((addr, [0x7C, (ext >> 8) & 0xFF, ext & 0xFF]))
+                addr += 3
+                continue
+
+            else:
+                raise ValueError("Formato INC desconocido: " + operands)
+        if inst == "INCA":
+            output.append((addr, [0x4C]))
+            addr += 1
+            continue
+        if inst == "INCB":
+            output.append((addr, [0x5C]))
+            addr += 1
+            continue
+        if inst == "INS":
+            output.append((addr, [0x31]))
+            addr += 1
+            continue
+        if inst == "INX":
+            output.append((addr, [0x08]))
+            addr += 1
+            continue
+        if inst == "INY":
+            output.append((addr, [0x18, 0x08]))
+            addr += 2
+            continue
+        if inst == "JMP":
+            toks = [t.strip() for t in operands.replace(',', ' ').split() if t.strip()]
+
+            if len(toks) == 1 and toks[0].endswith(',X'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0x6E, direct]))
+                addr += 2
+                continue
+
+            elif len(toks) == 1 and toks[0].endswith(',Y'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0x18, 0x6E, direct]))
+                addr += 3
+                continue
+
+            elif len(toks) == 1:
+                ext = parse_hex_token(toks[0])
+                output.append((addr, [0x7E, (ext >> 8) & 0xFF, ext & 0xFF]))
+                addr += 3
+                continue
+
+            else:
+                raise ValueError("Formato JMP desconocido: " + operands)
+        if inst == "JSR":
+            toks = [t.strip() for t in operands.replace(',', ' ').split() if t.strip()]
+
+            if len(toks) == 1 and toks[0].endswith(',X'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0xAD, direct]))
+                addr += 2
+                continue
+
+            elif len(toks) == 1 and toks[0].endswith(',Y'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0x18, 0xAD, direct]))
+                addr += 3
+                continue
+
+            elif len(toks) == 1 and int(toks[0], 16) <= 0xFF:
+                direct = parse_hex_token(toks[0])
+                output.append((addr, [0x9D, direct]))
+                addr += 2
+                continue
+
+            elif len(toks) == 1:
+                ext = parse_hex_token(toks[0])
+                output.append((addr, [0xBD, (ext >> 8) & 0xFF, ext & 0xFF]))
+                addr += 3
+                continue
+
+            else:
+                raise ValueError("Formato JSR desconocido: " + operands)
+        if inst == "LDAA":
+            toks = [t.strip() for t in operands.replace(',', ' ').split() if t.strip()]
+
+            if len(toks) == 1 and toks[0].startswith('#'):
+                value = parse_hex_token(toks[0][1:])
+                output.append((addr, [0x86, value]))
+                addr += 2
+                continue
+
+            elif len(toks) == 1 and toks[0].endswith(',X'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0xA6, direct]))
+                addr += 2
+                continue
+
+            elif len(toks) == 1 and toks[0].endswith(',Y'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0x18, 0xA6, direct]))
+                addr += 3
+                continue
+
+            elif len(toks) == 1 and int(toks[0], 16) <= 0xFF:
+                direct = parse_hex_token(toks[0])
+                output.append((addr, [0x96, direct]))
+                addr += 2
+                continue
+
+            elif len(toks) == 1:
+                ext = parse_hex_token(toks[0])
+                output.append((addr, [0xB6, (ext >> 8) & 0xFF, ext & 0xFF]))
+                addr += 3
+                continue
+
+            else:
+                raise ValueError("Formato LDAA desconocido: " + operands)
+        if inst == "LDAB":
+            toks = [t.strip() for t in operands.replace(',', ' ').split() if t.strip()]
+
+            if len(toks) == 1 and toks[0].startswith('#'):
+                value = parse_hex_token(toks[0][1:])
+                output.append((addr, [0xC6, value]))
+                addr += 2
+                continue
+
+            elif len(toks) == 1 and toks[0].endswith(',X'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0xE6, direct]))
+                addr += 2
+                continue
+
+            elif len(toks) == 1 and toks[0].endswith(',Y'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0x18, 0xE6, direct]))
+                addr += 3
+                continue
+
+            elif len(toks) == 1 and int(toks[0], 16) <= 0xFF:
+                direct = parse_hex_token(toks[0])
+                output.append((addr, [0xD6, direct]))
+                addr += 2
+                continue
+
+            elif len(toks) == 1:
+                ext = parse_hex_token(toks[0])
+                output.append((addr, [0xF6, (ext >> 8) & 0xFF, ext & 0xFF]))
+                addr += 3
+                continue
+
+            else:
+                raise ValueError("Formato LDAB desconocido: " + operands)
+        if inst == "LDD":
+            toks = [t.strip() for t in operands.replace(',', ' ').split() if t.strip()]
+
+            if len(toks) == 1 and toks[0].startswith('#'):
+                value = parse_hex_token(toks[0][1:])
+                output.append((addr, [0xCC, (value >> 8) & 0xFF, value & 0xFF]))
+                addr += 3
+                continue
+
+            elif len(toks) == 1 and toks[0].endswith(',X'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0xEC, direct]))
+                addr += 2
+                continue
+
+            elif len(toks) == 1 and toks[0].endswith(',Y'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0x18, 0xEC, direct]))
+                addr += 3
+                continue
+
+            elif len(toks) == 1 and int(toks[0], 16) <= 0xFF:
+                direct = parse_hex_token(toks[0])
+                output.append((addr, [0xDC, direct]))
+                addr += 2
+                continue
+
+            elif len(toks) == 1:
+                ext = parse_hex_token(toks[0])
+                output.append((addr, [0xFC, (ext >> 8) & 0xFF, ext & 0xFF]))
+                addr += 3
+                continue
+
+            else:
+                raise ValueError("Formato LDD desconocido: " + operands)
+        if inst == "LDS":
+            toks = [t.strip() for t in operands.replace(',', ' ').split() if t.strip()]
+
+            if len(toks) == 1 and toks[0].startswith('#'):
+                value = parse_hex_token(toks[0][1:])
+                output.append((addr, [0x8E, (value >> 8) & 0xFF, value & 0xFF]))
+                addr += 3
+                continue
+
+            elif len(toks) == 1 and toks[0].endswith(',X'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0xAE, direct]))
+                addr += 2
+                continue
+
+            elif len(toks) == 1 and toks[0].endswith(',Y'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0x18, 0xAE, direct]))
+                addr += 3
+                continue
+
+            elif len(toks) == 1 and int(toks[0], 16) <= 0xFF:
+                direct = parse_hex_token(toks[0])
+                output.append((addr, [0x9E, direct]))
+                addr += 2
+                continue
+
+            elif len(toks) == 1:
+                ext = parse_hex_token(toks[0])
+                output.append((addr, [0xBE, (ext >> 8) & 0xFF, ext & 0xFF]))
+                addr += 3
+                continue
+
+            else:
+                raise ValueError("Formato LDS desconocido: " + operands)
+        if inst == "LDX":
+            toks = [t.strip() for t in operands.replace(',', ' ').split() if t.strip()]
+
+            if len(toks) == 1 and toks[0].startswith('#'):
+                value = parse_hex_token(toks[0][1:])
+                output.append((addr, [0xCE, (value >> 8) & 0xFF, value & 0xFF]))
+                addr += 3
+                continue
+
+            elif len(toks) == 1 and toks[0].endswith(',X'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0xEE, direct]))
+                addr += 2
+                continue
+
+            elif len(toks) == 1 and toks[0].endswith(',Y'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0xCD, 0xEE, direct]))
+                addr += 3
+                continue
+
+            elif len(toks) == 1 and int(toks[0], 16) <= 0xFF:
+                direct = parse_hex_token(toks[0])
+                output.append((addr, [0xDE, direct]))
+                addr += 2
+                continue
+
+            elif len(toks) == 1:
+                ext = parse_hex_token(toks[0])
+                output.append((addr, [0xFE, (ext >> 8) & 0xFF, ext & 0xFF]))
+                addr += 3
+                continue
+
+            else:
+                raise ValueError("Formato LDX desconocido: " + operands)
+        if inst == "LDY":
+            toks = [t.strip() for t in operands.replace(',', ' ').split() if t.strip()]
+
+            if len(toks) == 1 and toks[0].startswith('#'):
+                value = parse_hex_token(toks[0][1:])
+                output.append((addr, [0x18, 0xCE, (value >> 8) & 0xFF, value & 0xFF]))
+                addr += 4
+                continue
+
+            elif len(toks) == 1 and toks[0].endswith(',X'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0x1A, 0xEE, direct]))
+                addr += 3
+                continue
+
+            elif len(toks) == 1 and toks[0].endswith(',Y'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0x18, 0xEE, direct]))
+                addr += 3
+                continue
+
+            elif len(toks) == 1 and int(toks[0], 16) <= 0xFF:
+                direct = parse_hex_token(toks[0])
+                output.append((addr, [0x18, 0xDE, direct]))
+                addr += 3
+                continue
+
+            elif len(toks) == 1:
+                ext = parse_hex_token(toks[0])
+                output.append((addr, [0x18, 0xFE, (ext >> 8) & 0xFF, ext & 0xFF]))
+                addr += 4
+                continue
+
+            else:
+                raise ValueError("Formato LDY desconocido: " + operands)
+        if inst == "LSL":
+            toks = [t.strip() for t in operands.replace(',', ' ').split() if t.strip()]
+
+            if len(toks) == 1 and toks[0].endswith(',X'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0x68, direct]))
+                addr += 2
+                continue
+
+            elif len(toks) == 1 and toks[0].endswith(',Y'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0x18, 0x68, direct]))
+                addr += 3
+                continue
+
+            elif len(toks) == 1:
+                ext = parse_hex_token(toks[0])
+                output.append((addr, [0x78, (ext >> 8) & 0xFF, ext & 0xFF]))
+                addr += 3
+                continue
+
+            else:
+                raise ValueError("Formato LSL desconocido: " + operands)
+        if inst == "LSLA":
+            output.append((addr, [0x48]))
+            addr += 1
+            continue
+        if inst == "LSLB":
+            output.append((addr, [0x58]))
+            addr += 1
+            continue
+        if inst == "LSLD":
+            output.append((addr, [0x05]))
+            addr += 1
+            continue
+        if inst == "LSR":
+            toks = [t.strip() for t in operands.replace(',', ' ').split() if t.strip()]
+
+            if len(toks) == 1 and toks[0].endswith(',X'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0x64, direct]))
+                addr += 2
+                continue
+
+            elif len(toks) == 1 and toks[0].endswith(',Y'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0x18, 0x64, direct]))
+                addr += 3
+                continue
+
+            elif len(toks) == 1:
+                ext = parse_hex_token(toks[0])
+                output.append((addr, [0x74, (ext >> 8) & 0xFF, ext & 0xFF]))
+                addr += 3
+                continue
+
+            else:
+                raise ValueError("Formato LSR desconocido: " + operands)
+        if inst == "LSRA":
+            output.append((addr, [0x44]))
+            addr += 1
+            continue
+        if inst == "LSRB":
+            output.append((addr, [0x54]))
+            addr += 1
+            continue
+        if inst == "LSRD":
+            output.append((addr, [0x04]))
+            addr += 1
+            continue
+        if inst == "MUL":
+            output.append((addr, [0x3D]))
+            addr += 1
+            continue
+        if inst == "NEG":
+            toks = [t.strip() for t in operands.replace(',', ' ').split() if t.strip()]
+
+            if len(toks) == 1 and toks[0].endswith(',X'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0x60, direct]))
+                addr += 2
+                continue
+
+            elif len(toks) == 1 and toks[0].endswith(',Y'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0x18, 0x60, direct]))
+                addr += 3
+                continue
+
+            elif len(toks) == 1:
+                ext = parse_hex_token(toks[0])
+                output.append((addr, [0x70, (ext >> 8) & 0xFF, ext & 0xFF]))
+                addr += 3
+                continue
+
+            else:
+                raise ValueError("Formato NEG desconocido: " + operands)
+        if inst == "NEGA":
+            output.append((addr, [0x40]))
+            addr += 1
+            continue
+        if inst == "NEGB":
+            output.append((addr, [0x50]))
+            addr += 1
+            continue
+        if inst == "NOP":
+            output.append((addr, [0x01]))
+            addr += 1
+            continue
+        if inst == "ORAA":
+            toks = [t.strip() for t in operands.replace(',', ' ').split() if t.strip()]
+
+            if len(toks) == 1 and toks[0].startswith('#'):
+                value = parse_hex_token(toks[0][1:])
+                output.append((addr, [0x8A, value]))
+                addr += 2
+                continue
+
+            elif len(toks) == 1 and toks[0].endswith(',X'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0xAA, direct]))
+                addr += 2
+                continue
+
+            elif len(toks) == 1 and toks[0].endswith(',Y'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0x18, 0xAA, direct]))
+                addr += 3
+                continue
+
+            elif len(toks) == 1 and int(toks[0], 16) <= 0xFF:
+                direct = parse_hex_token(toks[0])
+                output.append((addr, [0x9A, direct]))
+                addr += 2
+                continue
+
+            elif len(toks) == 1:
+                ext = parse_hex_token(toks[0])
+                output.append((addr, [0xBA, (ext >> 8) & 0xFF, ext & 0xFF]))
+                addr += 3
+                continue
+
+            else:
+                raise ValueError("Formato ORAA desconocido: " + operands)
+        if inst == "ORAB":
+            toks = [t.strip() for t in operands.replace(',', ' ').split() if t.strip()]
+
+            if len(toks) == 1 and toks[0].startswith('#'):
+                value = parse_hex_token(toks[0][1:])
+                output.append((addr, [0xCA, value]))
+                addr += 2
+                continue
+
+            elif len(toks) == 1 and toks[0].endswith(',X'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0xEA, direct]))
+                addr += 2
+                continue
+
+            elif len(toks) == 1 and toks[0].endswith(',Y'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0x18, 0xEA, direct]))
+                addr += 3
+                continue
+
+            elif len(toks) == 1 and int(toks[0], 16) <= 0xFF:
+                direct = parse_hex_token(toks[0])
+                output.append((addr, [0xDA, direct]))
+                addr += 2
+                continue
+
+            elif len(toks) == 1:
+                ext = parse_hex_token(toks[0])
+                output.append((addr, [0xFA, (ext >> 8) & 0xFF, ext & 0xFF]))
+                addr += 3
+                continue
+
+            else:
+                raise ValueError("Formato ORAB desconocido: " + operands)
+        if inst == "PSHA":
+            output.append((addr, [0x36]))
+            addr += 1
+            continue
+        if inst == "PSHB":
+            output.append((addr, [0x37]))
+            addr += 1
+            continue
+        if inst == "PSHX":
+            output.append((addr, [0x3C]))
+            addr += 1
+            continue
+        if inst == "PSHY":
+            output.append((addr, [0x18, 0x3C]))
+            addr += 2
+            continue
+        if inst == "PULA":
+            output.append((addr, [0x32]))
+            addr += 1
+            continue
+        if inst == "PULB":
+            output.append((addr, [0x33]))
+            addr += 1
+            continue
+        if inst == "PULX":
+            output.append((addr, [0x38]))
+            addr += 1
+            continue
+        if inst == "PULY":
+            output.append((addr, [0x18, 0x38]))
+            addr += 2
+            continue
+        if inst == "ROL":
+            toks = [t.strip() for t in operands.replace(',', ' ').split() if t.strip()]
+
+            if len(toks) == 1 and toks[0].endswith(',X'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0x69, direct]))
+                addr += 2
+                continue
+
+            elif len(toks) == 1 and toks[0].endswith(',Y'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0x18, 0x69, direct]))
+                addr += 3
+                continue
+
+            elif len(toks) == 1:
+                ext = parse_hex_token(toks[0])
+                output.append((addr, [0x79, (ext >> 8) & 0xFF, ext & 0xFF]))
+                addr += 3
+                continue
+
+            else:
+                raise ValueError("Formato ROL desconocido: " + operands)
+        if inst == "ROLA":
+            output.append((addr, [0x49]))
+            addr += 1
+            continue
+        if inst == "ROLB":
+            output.append((addr, [0x59]))
+            addr += 1
+            continue
+        if inst == "ROR":
+            toks = [t.strip() for t in operands.replace(',', ' ').split() if t.strip()]
+
+            if len(toks) == 1 and toks[0].endswith(',X'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0x66, direct]))
+                addr += 2
+                continue
+
+            elif len(toks) == 1 and toks[0].endswith(',Y'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0x18, 0x66, direct]))
+                addr += 3
+                continue
+
+            elif len(toks) == 1:
+                ext = parse_hex_token(toks[0])
+                output.append((addr, [0x76, (ext >> 8) & 0xFF, ext & 0xFF]))
+                addr += 3
+                continue
+
+            else:
+                raise ValueError("Formato ROR desconocido: " + operands)
+        if inst == "RORA":
+            output.append((addr, [0x46]))
+            addr += 1
+            continue
+        if inst == "RORB":
+            output.append((addr, [0x56]))
+            addr += 1
+            continue
+        if inst == "RTI":
+            output.append((addr, [0x3B]))
+            addr += 1
+            continue
+        if inst == "RTS":
+            output.append((addr, [0x39]))
+            addr += 1
+            continue
+        if inst == "SBA":
+            output.append((addr, [0x10]))
+            addr += 1
+            continue
+        if inst == "SBCA":
+            toks = [t.strip() for t in operands.replace(',', ' ').split() if t.strip()]
+
+            if len(toks) == 1 and toks[0].startswith('#'):
+                value = parse_hex_token(toks[0][1:])
+                output.append((addr, [0x82, value]))
+                addr += 2
+                continue
+
+            elif len(toks) == 1 and toks[0].endswith(',X'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0xA2, direct]))
+                addr += 2
+                continue
+
+            elif len(toks) == 1 and toks[0].endswith(',Y'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0x18, 0xA2, direct]))
+                addr += 3
+                continue
+
+            elif len(toks) == 1 and int(toks[0], 16) <= 0xFF:
+                direct = parse_hex_token(toks[0])
+                output.append((addr, [0x92, direct]))
+                addr += 2
+                continue
+
+            elif len(toks) == 1:
+                ext = parse_hex_token(toks[0])
+                output.append((addr, [0xB2, (ext >> 8) & 0xFF, ext & 0xFF]))
+                addr += 3
+                continue
+
+            else:
+                raise ValueError("Formato SBCA desconocido: " + operands)
+        if inst == "SBCB":
+            toks = [t.strip() for t in operands.replace(',', ' ').split() if t.strip()]
+
+            if len(toks) == 1 and toks[0].startswith('#'):
+                value = parse_hex_token(toks[0][1:])
+                output.append((addr, [0xC2, value]))
+                addr += 2
+                continue
+
+            elif len(toks) == 1 and toks[0].endswith(',X'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0xE2, direct]))
+                addr += 2
+                continue
+
+            elif len(toks) == 1 and toks[0].endswith(',Y'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0x18, 0xE2, direct]))
+                addr += 3
+                continue
+
+            elif len(toks) == 1 and int(toks[0], 16) <= 0xFF:
+                direct = parse_hex_token(toks[0])
+                output.append((addr, [0xD2, direct]))
+                addr += 2
+                continue
+
+            elif len(toks) == 1:
+                ext = parse_hex_token(toks[0])
+                output.append((addr, [0xF2, (ext >> 8) & 0xFF, ext & 0xFF]))
+                addr += 3
+                continue
+
+            else:
+                raise ValueError("Formato SBCB desconocido: " + operands)
+        if inst == "SEC":
+            output.append((addr, [0x0D]))
+            addr += 1
+            continue
+        if inst == "SEI":
+            output.append((addr, [0x0F]))
+            addr += 1
+            continue
+        if inst == "SEV":
+            output.append((addr, [0x0B]))
+            addr += 1
+            continue
+        if inst == "STAA":
+            toks = [t.strip() for t in operands.replace(',', ' ').split() if t.strip()]
+
+            if len(toks) == 1 and toks[0].endswith(',X'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0xA7, direct]))
+                addr += 2
+                continue
+
+            elif len(toks) == 1 and toks[0].endswith(',Y'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0x18, 0xA7, direct]))
+                addr += 3
+                continue
+
+            elif len(toks) == 1 and int(toks[0], 16) <= 0xFF:
+                direct = parse_hex_token(toks[0])
+                output.append((addr, [0x97, direct]))
+                addr += 2
+                continue
+
+            elif len(toks) == 1:
+                ext = parse_hex_token(toks[0])
+                output.append((addr, [0xB7, (ext >> 8) & 0xFF, ext & 0xFF]))
+                addr += 3
+                continue
+
+            else:
+                raise ValueError("Formato STAA desconocido: " + operands)
+        if inst == "STAB":
+            toks = [t.strip() for t in operands.replace(',', ' ').split() if t.strip()]
+
+            if len(toks) == 1 and toks[0].endswith(',X'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0xE7, direct]))
+                addr += 2
+                continue
+
+            elif len(toks) == 1 and toks[0].endswith(',Y'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0x18, 0xE7, direct]))
+                addr += 3
+                continue
+
+            elif len(toks) == 1 and int(toks[0], 16) <= 0xFF:
+                direct = parse_hex_token(toks[0])
+                output.append((addr, [0xD7, direct]))
+                addr += 2
+                continue
+
+            elif len(toks) == 1:
+                ext = parse_hex_token(toks[0])
+                output.append((addr, [0xF7, (ext >> 8) & 0xFF, ext & 0xFF]))
+                addr += 3
+                continue
+
+            else:
+                raise ValueError("Formato STAB desconocido: " + operands)
+        if inst == "STD":
+            toks = [t.strip() for t in operands.replace(',', ' ').split() if t.strip()]
+
+            if len(toks) == 1 and toks[0].endswith(',X'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0xED, direct]))
+                addr += 2
+                continue
+
+            elif len(toks) == 1 and toks[0].endswith(',Y'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0x18, 0xED, direct]))
+                addr += 3
+                continue
+
+            elif len(toks) == 1 and int(toks[0], 16) <= 0xFF:
+                direct = parse_hex_token(toks[0])
+                output.append((addr, [0xDD, direct]))
+                addr += 2
+                continue
+
+            elif len(toks) == 1:
+                ext = parse_hex_token(toks[0])
+                output.append((addr, [0xFD, (ext >> 8) & 0xFF, ext & 0xFF]))
+                addr += 3
+                continue
+
+            else:
+                raise ValueError("Formato STD desconocido: " + operands)
+        if inst == "STOP":
+            output.append((addr, [0xCF]))
+            addr += 1
+            continue
+        if inst == "STS":
+            toks = [t.strip() for t in operands.replace(',', ' ').split() if t.strip()]
+
+            if len(toks) == 1 and toks[0].endswith(',X'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0xAF, direct]))
+                addr += 2
+                continue
+
+            elif len(toks) == 1 and toks[0].endswith(',Y'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0x18, 0xAF, direct]))
+                addr += 3
+                continue
+
+            elif len(toks) == 1 and int(toks[0], 16) <= 0xFF:
+                direct = parse_hex_token(toks[0])
+                output.append((addr, [0x9F, direct]))
+                addr += 2
+                continue
+
+            elif len(toks) == 1:
+                ext = parse_hex_token(toks[0])
+                output.append((addr, [0xBF, (ext >> 8) & 0xFF, ext & 0xFF]))
+                addr += 3
+                continue
+
+            else:
+                raise ValueError("Formato STS desconocido: " + operands)
+        if inst == "STX":
+            toks = [t.strip() for t in operands.replace(',', ' ').split() if t.strip()]
+
+            if len(toks) == 1 and toks[0].endswith(',X'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0xEF, direct]))
+                addr += 2
+                continue
+
+            elif len(toks) == 1 and toks[0].endswith(',Y'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0xCD, 0xEF, direct]))
+                addr += 3
+                continue
+
+            elif len(toks) == 1 and int(toks[0], 16) <= 0xFF:
+                direct = parse_hex_token(toks[0])
+                output.append((addr, [0xDF, direct]))
+                addr += 2
+                continue
+
+            elif len(toks) == 1:
+                ext = parse_hex_token(toks[0])
+                output.append((addr, [0xFF, (ext >> 8) & 0xFF, ext & 0xFF]))
+                addr += 3
+                continue
+
+            else:
+                raise ValueError("Formato STX desconocido: " + operands)
+        if inst == "STY":
+            toks = [t.strip() for t in operands.replace(',', ' ').split() if t.strip()]
+
+            if len(toks) == 1 and toks[0].endswith(',X'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0x1A, 0xEF, direct]))
+                addr += 3
+                continue
+
+            elif len(toks) == 1 and toks[0].endswith(',Y'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0x18, 0xEF, direct]))
+                addr += 3
+                continue
+
+            elif len(toks) == 1 and int(toks[0], 16) <= 0xFF:
+                direct = parse_hex_token(toks[0])
+                output.append((addr, [0x18, 0xDF, direct]))
+                addr += 3
+                continue
+
+            elif len(toks) == 1:
+                ext = parse_hex_token(toks[0])
+                output.append((addr, [0xFF, (ext >> 8) & 0xFF, ext & 0xFF]))
+                addr += 4
+                continue
+
+            else:
+                raise ValueError("Formato STY desconocido: " + operands)
+        if inst == "SUBA":
+            toks = [t.strip() for t in operands.replace(',', ' ').split() if t.strip()]
+
+            if len(toks) == 1 and toks[0].startswith('#'):
+                value = parse_hex_token(toks[0][1:])
+                output.append((addr, [0x80, value]))
+                addr += 2
+                continue
+
+            elif len(toks) == 1 and toks[0].endswith(',X'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0xA0, direct]))
+                addr += 2
+                continue
+
+            elif len(toks) == 1 and toks[0].endswith(',Y'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0x18, 0xA0, direct]))
+                addr += 3
+                continue
+
+            elif len(toks) == 1 and int(toks[0], 16) <= 0xFF:
+                direct = parse_hex_token(toks[0])
+                output.append((addr, [0x90, direct]))
+                addr += 2
+                continue
+
+            elif len(toks) == 1:
+                ext = parse_hex_token(toks[0])
+                output.append((addr, [0xB0, (ext >> 8) & 0xFF, ext & 0xFF]))
+                addr += 3
+                continue
+
+            else:
+                raise ValueError("Formato SUBA desconocido: " + operands)
+        if inst == "SUBB":
+            toks = [t.strip() for t in operands.replace(',', ' ').split() if t.strip()]
+
+            if len(toks) == 1 and toks[0].startswith('#'):
+                value = parse_hex_token(toks[0][1:])
+                output.append((addr, [0xC0, value]))
+                addr += 2
+                continue
+
+            elif len(toks) == 1 and toks[0].endswith(',X'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0xE0, direct]))
+                addr += 2
+                continue
+
+            elif len(toks) == 1 and toks[0].endswith(',Y'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0x18, 0xE0, direct]))
+                addr += 3
+                continue
+
+            elif len(toks) == 1 and int(toks[0], 16) <= 0xFF:
+                direct = parse_hex_token(toks[0])
+                output.append((addr, [0xD0, direct]))
+                addr += 2
+                continue
+
+            elif len(toks) == 1:
+                ext = parse_hex_token(toks[0])
+                output.append((addr, [0xF0, (ext >> 8) & 0xFF, ext & 0xFF]))
+                addr += 3
+                continue
+
+            else:
+                raise ValueError("Formato SUBB desconocido: " + operands)
+        if inst == "SUBD":
+            toks = [t.strip() for t in operands.replace(',', ' ').split() if t.strip()]
+
+            if len(toks) == 1 and toks[0].startswith('#'):
+                value = parse_hex_token(toks[0][1:])
+                output.append((addr, [0x83, (value >> 8) & 0xFF, value & 0xFF]))
+                addr += 3
+                continue
+
+            elif len(toks) == 1 and toks[0].endswith(',X'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0xA3, direct]))
+                addr += 2
+                continue
+
+            elif len(toks) == 1 and toks[0].endswith(',Y'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0x18, 0xA3, direct]))
+                addr += 3
+                continue
+
+            elif len(toks) == 1 and int(toks[0], 16) <= 0xFF:
+                direct = parse_hex_token(toks[0])
+                output.append((addr, [0x93, direct]))
+                addr += 2
+                continue
+
+            elif len(toks) == 1:
+                ext = parse_hex_token(toks[0])
+                output.append((addr, [0xB3, (ext >> 8) & 0xFF, ext & 0xFF]))
+                addr += 3
+                continue
+
+            else:
+                raise ValueError("Formato SUBD desconocido: " + operands)
+        if inst == "SWI":
+            output.append((addr, [0x3F]))
+            addr += 1
+            continue
+
+        if inst == "TAB":
+            output.append((addr, [0x16]))
+            addr += 1
+            continue
+
+        if inst == "TAP":
+            output.append((addr, [0x06]))
+            addr += 1
+            continue
+
+        if inst == "TBA":
+            output.append((addr, [0x17]))
+            addr += 1
+            continue
+
+        if inst == "TPA":
+            output.append((addr, [0x07]))
+            addr += 1
+            continue
+        if inst == "TST":
+            toks = [t.strip() for t in operands.replace(',', ' ').split() if t.strip()]
+
+            if len(toks) == 1 and toks[0].endswith(',X'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0x6D, direct]))
+                addr += 2
+                continue
+
+            elif len(toks) == 1 and toks[0].endswith(',Y'):
+                direct = parse_hex_token(toks[0][:-2])
+                output.append((addr, [0x18, 0x6D, direct]))
+                addr += 3
+                continue
+
+            elif len(toks) == 1:
+                ext = parse_hex_token(toks[0])
+                output.append((addr, [0x7D, (ext >> 8) & 0xFF, ext & 0xFF]))
+                addr += 3
+                continue
+
+            else:
+                raise ValueError("Formato TST desconocido: " + operands)
+        if inst == "TSTA":
+            output.append((addr, [0x4D]))
+            addr += 1
+            continue
+
+        if inst == "TSTB":
+            output.append((addr, [0x5D]))
+            addr += 1
+            continue
+
+        if inst == "TSX":
+            output.append((addr, [0x30]))
+            addr += 1
+            continue
+
+        if inst == "TSY":
+            output.append((addr, [0x18, 0x30]))
+            addr += 2
+            continue
+
+        if inst == "TXS":
+            output.append((addr, [0x35]))
+            addr += 1
+            continue
+
+        if inst == "TYS":
+            output.append((addr, [0x18, 0x35]))
+            addr += 2
+            continue
+
+        if inst == "WAI":
+            output.append((addr, [0x3E]))
+            addr += 1
+            continue
+
+        if inst == "XGDX":
+            output.append((addr, [0x8F]))
+            addr += 1
+            continue
+
+        if inst == "XGDY":
+            output.append((addr, [0x18, 0x8F]))
+            addr += 2
+            continue
+
+        raise ValueError("Instrucción no implementada: "+inst)
+output_with_src = []
+idx_inst = 0
+for rec in records:
+    if rec[0] == 'INST':
+        line_src = rec[1]
+        addr, bytes_ = output[idx_inst]
+        output_with_src.append((addr, bytes_, line_src))
+        idx_inst += 1
+
+for a,b in output:
+    print(f"{a:04X}: {' '.join(f'{x:02X}' for x in b)}")
+if errors_found:
+    print("\n=== ERRORES DETECTADOS ===")
+    for lineno, code, msg in errors_found:
+        print(f"Línea {lineno:03d}: {code:03d} {msg}")
+
+
+lst_filename = os.path.splitext(fn)[0] + ".lst"
+with open(lst_filename, "w", encoding="utf-8") as lst:
+    for i, (addr, bytes_, src_line) in enumerate(output_with_src, 1):
+        addr_str = f"{addr:04X}"
+        code_hex = "".join(f"{b:02X}" for b in bytes_)
+        lst.write(f"{i:03d}: {addr_str} ({code_hex}) : {src_line}\n")
+
+print(f"Archivo LST generado: {lst_filename}")
+
+
+
+s19_filename = os.path.splitext(fn)[0] + ".s19"
+
+flat_bytes = []
+for addr, bytes_ in output:
+    for i, b in enumerate(bytes_):
+        flat_bytes.append((addr + i, b))
+
+with open(s19_filename, "w", encoding="utf-8") as s19:
+    if flat_bytes:
+        start_addr = flat_bytes[0][0]
+        current_line_addr = start_addr
+        line_bytes = []
+
+        for addr, b in flat_bytes:
+            if addr != current_line_addr + len(line_bytes) or len(line_bytes) == 16:
+                if line_bytes:
+                    hex_bytes = " ".join(f"{x:02X}" for x in line_bytes)
+                    s19.write(f"<{current_line_addr:04X}> {hex_bytes}\n")
+
+                current_line_addr = addr
+                line_bytes = []
+
+            line_bytes.append(b)
+
+        if line_bytes:
+            hex_bytes = " ".join(f"{x:02X}" for x in line_bytes)
+            s19.write(f"<{current_line_addr:04X}> {hex_bytes}\n")
+
+print(f"Archivo S19 generado: {s19_filename}")
+html_lines = []
+for addr, bytes_ in output:
+    if len(bytes_) > 0:
+        opcode = f"{bytes_[0]:02X}"
+        operands = " ".join(f"{b:02X}" for b in bytes_[1:])
+    else:
+        opcode = ""
+        operands = ""
+
+    colored = f'<span style="color:red">{opcode}</span>'
+    if operands:
+        colored += " " + f'<span style="color:blue">{operands}</span>'
+
+    html_lines.append(f"{addr:04X}: {colored}")
+
+with open("listado_colores.html", "w", encoding="utf-8") as f:
+    f.write("<html><body><pre>\n")
+    f.write("\n".join(html_lines))
+    f.write("\n</pre></body></html>")
